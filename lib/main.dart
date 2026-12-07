@@ -1,0 +1,159 @@
+import 'package:firebase_auth/firebase_auth.dart';
+import 'package:firebase_core/firebase_core.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:intl/date_symbol_data_local.dart';
+
+import 'features/layar_splash.dart';
+import 'core/tema.dart';
+import 'features/layar_masuk.dart';
+import 'features/rangka.dart';
+import 'firebase_options.dart';
+import 'screens/layar_pengingat.dart';
+
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await NotifikasiService.init();
+  await initializeDateFormatting('id', null);
+  runApp(const ProviderScope(child: TaniPintarApp()));
+}
+
+class TaniPintarApp extends StatelessWidget {
+  const TaniPintarApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      title: 'TANIPINTAR',
+      debugShowCheckedModeBanner: false,
+      theme: buatTema(),
+      darkTheme: buatTemaGelap(),
+      themeMode: ThemeMode.system,
+
+      // ── Locale Indonesia ──────────────────────────────────────
+      locale: const Locale('id', 'ID'),
+      supportedLocales: const [
+        Locale('id', 'ID'),
+        Locale('en', 'US'),
+      ],
+      localizationsDelegates: const [
+        GlobalMaterialLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+      ],
+      // ──────────────────────────────────────────────────────────
+
+      home: _AppRoot(),
+    );
+  }
+}
+
+/// Menyalakan Firebase, lalu memilih layar: Masuk (belum login) atau Rangka (sudah login).
+class Gerbang extends StatefulWidget {
+  const Gerbang({super.key});
+
+  @override
+  State<Gerbang> createState() => _GerbangState();
+}
+
+class _GerbangState extends State<Gerbang> {
+  late Future<FirebaseApp> _siap = _mulai();
+
+  Future<FirebaseApp> _mulai() {
+    return Firebase.initializeApp(
+      options: DefaultFirebaseOptions.currentPlatform,
+    ).timeout(const Duration(seconds: 60));
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return FutureBuilder<FirebaseApp>(
+      future: _siap,
+      builder: (context, snap) {
+        if (snap.hasError) {
+          return Scaffold(
+            body: SafeArea(
+              child: Padding(
+                padding: const EdgeInsets.all(20),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    const Text(
+                      'Belum bisa tersambung',
+                      style: TextStyle(
+                          fontSize: 28, fontWeight: FontWeight.w800),
+                    ),
+                    const SizedBox(height: 12),
+                    const Text(
+                      'Periksa sinyal internet, lalu coba lagi.',
+                      style: TextStyle(fontSize: 20),
+                    ),
+                    const SizedBox(height: 24),
+                    SizedBox(
+                      width: double.infinity,
+                      height: 60,
+                      child: FilledButton(
+                        onPressed: () =>
+                            setState(() => _siap = _mulai()),
+                        child: const Text(
+                          'Coba lagi',
+                          style: TextStyle(
+                              fontSize: 20, fontWeight: FontWeight.w800),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          );
+        }
+        if (snap.connectionState != ConnectionState.done) {
+          return const _Memuat();
+        }
+        return StreamBuilder<User?>(
+          stream: FirebaseAuth.instance.authStateChanges(),
+          builder: (context, auth) {
+            if (auth.connectionState == ConnectionState.waiting) {
+              return const _Memuat();
+            }
+            return auth.data == null
+                ? const LayarMasuk()
+                : const Rangka();
+          },
+        );
+      },
+    );
+  }
+}
+
+class _Memuat extends StatelessWidget {
+  const _Memuat();
+
+  @override
+  Widget build(BuildContext context) {
+    return const Scaffold(
+        body: Center(child: CircularProgressIndicator()));
+  }
+}
+
+class _AppRoot extends StatefulWidget {
+  @override
+  State<_AppRoot> createState() => _AppRootState();
+}
+
+class _AppRootState extends State<_AppRoot> {
+  bool _splashSelesai = false;
+
+  @override
+  Widget build(BuildContext context) {
+    if (!_splashSelesai) {
+      return LayarSplash(
+        selesai: () => setState(() => _splashSelesai = true),
+      );
+    }
+    return const Gerbang();
+  }
+}
