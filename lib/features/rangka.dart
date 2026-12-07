@@ -448,15 +448,6 @@ class _PilihCatat extends ConsumerWidget {
             for (final p in daftar) ...[
               _BlokCatatPeriode(periode: p),
               const SizedBox(height: 12),
-              _ItemCatat(
-                ikon: Icons.calculate_outlined,
-                judul: 'Kalkulator Kebutuhan',
-                deskripsi: 'Hitung estimasi benih, pupuk, dan biaya modal',
-                onTap: () => Navigator.of(context).push(
-                  MaterialPageRoute(builder: (_) => const LayarKalkulator()),
-                ),
-              ),
-              const SizedBox(height: 12),
             ],
           ],
         );
@@ -487,78 +478,6 @@ class _BlokCatatPeriode extends ConsumerWidget {
       ),
       onPanen: () => Navigator.of(context).push(
         MaterialPageRoute(builder: (_) => FormPanen(periode: periode)),
-      ),
-    );
-  }
-}
-
-/// Kartu menu tambahan di tab "Catat" — misalnya Kalkulator Kebutuhan.
-class _ItemCatat extends StatelessWidget {
-  final IconData ikon;
-  final String judul;
-  final String deskripsi;
-  final VoidCallback onTap;
-
-  const _ItemCatat({
-    required this.ikon,
-    required this.judul,
-    required this.deskripsi,
-    required this.onTap,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Material(
-      color: Colors.white,
-      borderRadius: BorderRadius.circular(14),
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(14),
-        child: Container(
-          padding: const EdgeInsets.all(14),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(14),
-            border: Border.all(color: Warna.kabupaten),
-          ),
-          child: Row(
-            children: [
-              Container(
-                width: 42,
-                height: 42,
-                decoration: BoxDecoration(
-                  color: Warna.daun.withOpacity(0.1),
-                  borderRadius: BorderRadius.circular(10),
-                ),
-                child: Icon(ikon, color: Warna.daun, size: 22),
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      judul,
-                      style: const TextStyle(
-                        fontSize: 14,
-                        fontWeight: FontWeight.w700,
-                        color: Warna.tinta,
-                      ),
-                    ),
-                    const SizedBox(height: 2),
-                    Text(
-                      deskripsi,
-                      style: const TextStyle(
-                        fontSize: 12,
-                        color: Warna.kulit2,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              const Icon(Icons.chevron_right_rounded, color: Warna.kulit2),
-            ],
-          ),
-        ),
       ),
     );
   }
@@ -725,13 +644,11 @@ class _LayarProfilState extends State<LayarProfil> {
         child: ListView(
           padding: const EdgeInsets.fromLTRB(20, 20, 20, 32),
           children: [
-            // ── Data akun ────────────────────────────────────────
             LabelBagian('Akun'),
             const SizedBox(height: 10),
             _BarisProfil(label: 'Nama', nilai: nama),
             _BarisProfil(label: 'Email', nilai: email),
 
-            // ── Total pendapatan → arahkan ke Laporan ─────────────
             Container(
               padding: const EdgeInsets.symmetric(vertical: 12),
               decoration: BoxDecoration(
@@ -746,9 +663,7 @@ class _LayarProfilState extends State<LayarProfil> {
                   Expanded(
                     child: GestureDetector(
                       onTap: () {
-                        Navigator.of(context).pop(); // kembali ke Rangka
-                        // Tab Laporan = index 3, tapi kita tidak bisa akses
-                        // setState Rangka dari sini — cukup tampilkan snackbar
+                        Navigator.of(context).pop();
                         ScaffoldMessenger.of(context).showSnackBar(
                           const SnackBar(
                             content: Text('Lihat rincian pendapatan di tab Laporan'),
@@ -780,7 +695,6 @@ class _LayarProfilState extends State<LayarProfil> {
 
             const SizedBox(height: 24),
 
-            // ── Ganti kata sandi ──────────────────────────────────
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
@@ -825,7 +739,6 @@ class _LayarProfilState extends State<LayarProfil> {
 
             const SizedBox(height: 32),
 
-            // ── Tentang aplikasi ──────────────────────────────────
             LabelBagian('Tentang Aplikasi'),
             const SizedBox(height: 10),
             const _BarisProfil(label: 'Nama', nilai: 'TANIPINTAR'),
@@ -836,8 +749,8 @@ class _LayarProfilState extends State<LayarProfil> {
             const SizedBox(height: 24),
             LabelBagian('Pembuat'),
             const SizedBox(height: 10),
-            const _BarisProfil(label: 'Nama', nilai: 'Mahasiswa Multiplatform'),
-            const _BarisProfil(label: 'Program Studi', nilai: 'Teknologi Informasi'),
+            const _BarisProfil(label: 'Nama', nilai: 'Muhamad Rizki'),
+            const _BarisProfil(label: 'Program Studi', nilai: 'Teknik Informatika'),
             const _BarisProfil(label: 'Mata Kuliah', nilai: 'Pemrograman Multiplatform'),
 
             const SizedBox(height: 24),
@@ -851,7 +764,6 @@ class _LayarProfilState extends State<LayarProfil> {
             Divider(color: Warna.kabupaten),
             const SizedBox(height: 16),
 
-            // ── Tombol Keluar ─────────────────────────────────────
             SizedBox(
               height: 50,
               width: double.infinity,

@@ -6,7 +6,7 @@ import '../core/format.dart';
 import '../core/tema.dart';
 import '../data/model.dart';
 import '../data/repo.dart';
-import 'layar_pengingat.dart'; // untuk buka LayarPengingat
+import 'layar_pengingat.dart';
 
 // ══════════════════════════════════════════════════════════════════════════════
 // JADWAL BUDIDAYA — data referensi kegiatan per komoditas
@@ -15,8 +15,8 @@ import 'layar_pengingat.dart'; // untuk buka LayarPengingat
 
 class _JadwalItem {
   final String kegiatan;
-  final int hariMulai;  // hari ke-N dari tanggal tanam
-  final int? hariAkhir; // rentang opsional
+  final int hariMulai;
+  final int? hariAkhir;
   final String keterangan;
 
   const _JadwalItem({
@@ -27,34 +27,32 @@ class _JadwalItem {
   });
 }
 
-// Jadwal padi (rata-rata varietas unggul 110-120 HST)
 const _jadwalPadi = [
-  _JadwalItem(kegiatan: 'Pengolahan lahan',   hariMulai: -14, hariAkhir: -7,  keterangan: '1–2 minggu sebelum tanam'),
-  _JadwalItem(kegiatan: 'Persemaian',         hariMulai: -21, hariAkhir: -14, keterangan: '3 minggu sebelum tanam pindah'),
-  _JadwalItem(kegiatan: 'Penanaman',          hariMulai: 0,                   keterangan: 'Hari tanam'),
-  _JadwalItem(kegiatan: 'Pemupukan dasar',    hariMulai: 7,   hariAkhir: 10,  keterangan: 'Urea + NPK, 7–10 HST'),
-  _JadwalItem(kegiatan: 'Penyiangan 1',       hariMulai: 14,  hariAkhir: 21,  keterangan: '2–3 minggu setelah tanam'),
-  _JadwalItem(kegiatan: 'Pemupukan susulan 1',hariMulai: 21,  hariAkhir: 25,  keterangan: 'Urea, 21–25 HST'),
-  _JadwalItem(kegiatan: 'Pengendalian hama',  hariMulai: 30,  hariAkhir: 40,  keterangan: 'Amati & semprot sesuai kondisi'),
-  _JadwalItem(kegiatan: 'Pemupukan susulan 2',hariMulai: 42,  hariAkhir: 45,  keterangan: 'NPK/KCl, 42–45 HST'),
-  _JadwalItem(kegiatan: 'Penyiangan 2',       hariMulai: 42,  hariAkhir: 50,  keterangan: '6–7 minggu setelah tanam'),
-  _JadwalItem(kegiatan: 'Fase bunting',       hariMulai: 55,  hariAkhir: 65,  keterangan: 'Jaga pengairan, pantau blast'),
-  _JadwalItem(kegiatan: 'Pengeringan lahan',  hariMulai: 100, hariAkhir: 105, keterangan: '1–2 minggu sebelum panen'),
-  _JadwalItem(kegiatan: 'Panen',              hariMulai: 110, hariAkhir: 120, keterangan: '110–120 HST tergantung varietas'),
+  _JadwalItem(kegiatan: 'Pengolahan lahan',    hariMulai: -14, hariAkhir: -7,  keterangan: '1–2 minggu sebelum tanam'),
+  _JadwalItem(kegiatan: 'Persemaian',          hariMulai: -21, hariAkhir: -14, keterangan: '3 minggu sebelum tanam pindah'),
+  _JadwalItem(kegiatan: 'Penanaman',           hariMulai: 0,                   keterangan: 'Hari tanam'),
+  _JadwalItem(kegiatan: 'Pemupukan dasar',     hariMulai: 7,   hariAkhir: 10,  keterangan: 'Urea + NPK, 7–10 HST'),
+  _JadwalItem(kegiatan: 'Penyiangan 1',        hariMulai: 14,  hariAkhir: 21,  keterangan: '2–3 minggu setelah tanam'),
+  _JadwalItem(kegiatan: 'Pemupukan susulan 1', hariMulai: 21,  hariAkhir: 25,  keterangan: 'Urea, 21–25 HST'),
+  _JadwalItem(kegiatan: 'Pengendalian hama',   hariMulai: 30,  hariAkhir: 40,  keterangan: 'Amati & semprot sesuai kondisi'),
+  _JadwalItem(kegiatan: 'Pemupukan susulan 2', hariMulai: 42,  hariAkhir: 45,  keterangan: 'NPK/KCl, 42–45 HST'),
+  _JadwalItem(kegiatan: 'Penyiangan 2',        hariMulai: 42,  hariAkhir: 50,  keterangan: '6–7 minggu setelah tanam'),
+  _JadwalItem(kegiatan: 'Fase bunting',        hariMulai: 55,  hariAkhir: 65,  keterangan: 'Jaga pengairan, pantau blast'),
+  _JadwalItem(kegiatan: 'Pengeringan lahan',   hariMulai: 100, hariAkhir: 105, keterangan: '1–2 minggu sebelum panen'),
+  _JadwalItem(kegiatan: 'Panen',               hariMulai: 110, hariAkhir: 120, keterangan: '110–120 HST tergantung varietas'),
 ];
 
-// Jadwal ubi jalar (rata-rata 110-120 HST)
 const _jadwalUbi = [
-  _JadwalItem(kegiatan: 'Pengolahan lahan',    hariMulai: -14, hariAkhir: -7,  keterangan: 'Buat guludan 30–35 cm'),
-  _JadwalItem(kegiatan: 'Penanaman stek',      hariMulai: 0,                   keterangan: 'Stek 20–30 cm, 2 ruas di bawah tanah'),
-  _JadwalItem(kegiatan: 'Penyiraman awal',     hariMulai: 1,   hariAkhir: 14,  keterangan: 'Rutin hingga tanaman tumbuh kokoh'),
-  _JadwalItem(kegiatan: 'Pemupukan dasar',     hariMulai: 7,   hariAkhir: 14,  keterangan: 'Urea + SP-36 + KCl'),
-  _JadwalItem(kegiatan: 'Penyiangan 1',        hariMulai: 21,  hariAkhir: 28,  keterangan: '3–4 minggu setelah tanam'),
-  _JadwalItem(kegiatan: 'Pemupukan susulan',   hariMulai: 30,  hariAkhir: 35,  keterangan: 'Urea + KCl, 30–35 HST'),
-  _JadwalItem(kegiatan: 'Pengendalian hama',   hariMulai: 30,  hariAkhir: 60,  keterangan: 'Pantau penggerek umbi & ulat'),
-  _JadwalItem(kegiatan: 'Pembalikan batang',   hariMulai: 45,  hariAkhir: 60,  keterangan: 'Cegah akar adventif'),
-  _JadwalItem(kegiatan: 'Kurangi penyiraman',  hariMulai: 90,  hariAkhir: 100, keterangan: 'Mendekati panen, kurangi air'),
-  _JadwalItem(kegiatan: 'Panen',               hariMulai: 110, hariAkhir: 120, keterangan: '110–120 HST atau sesuai varietas'),
+  _JadwalItem(kegiatan: 'Pengolahan lahan',   hariMulai: -14, hariAkhir: -7,  keterangan: 'Buat guludan 30–35 cm'),
+  _JadwalItem(kegiatan: 'Penanaman stek',     hariMulai: 0,                   keterangan: 'Stek 20–30 cm, 2 ruas di bawah tanah'),
+  _JadwalItem(kegiatan: 'Penyiraman awal',    hariMulai: 1,   hariAkhir: 14,  keterangan: 'Rutin hingga tanaman tumbuh kokoh'),
+  _JadwalItem(kegiatan: 'Pemupukan dasar',    hariMulai: 7,   hariAkhir: 14,  keterangan: 'Urea + SP-36 + KCl'),
+  _JadwalItem(kegiatan: 'Penyiangan 1',       hariMulai: 21,  hariAkhir: 28,  keterangan: '3–4 minggu setelah tanam'),
+  _JadwalItem(kegiatan: 'Pemupukan susulan',  hariMulai: 30,  hariAkhir: 35,  keterangan: 'Urea + KCl, 30–35 HST'),
+  _JadwalItem(kegiatan: 'Pengendalian hama',  hariMulai: 30,  hariAkhir: 60,  keterangan: 'Pantau penggerek umbi & ulat'),
+  _JadwalItem(kegiatan: 'Pembalikan batang',  hariMulai: 45,  hariAkhir: 60,  keterangan: 'Cegah akar adventif'),
+  _JadwalItem(kegiatan: 'Kurangi penyiraman', hariMulai: 90,  hariAkhir: 100, keterangan: 'Mendekati panen, kurangi air'),
+  _JadwalItem(kegiatan: 'Panen',              hariMulai: 110, hariAkhir: 120, keterangan: '110–120 HST atau sesuai varietas'),
 ];
 
 // ══════════════════════════════════════════════════════════════════════════════
@@ -72,15 +70,22 @@ class _LayarKalenderState extends ConsumerState<LayarKalender> {
   DateTime _bulanDitampilkan = DateTime(DateTime.now().year, DateTime.now().month);
   Periode? _periodeTerpilih;
 
+  void _bulanSebelum() => setState(() =>
+  _bulanDitampilkan = DateTime(_bulanDitampilkan.year, _bulanDitampilkan.month - 1));
+
+  void _bulanBerikut() => setState(() =>
+  _bulanDitampilkan = DateTime(_bulanDitampilkan.year, _bulanDitampilkan.month + 1));
+
   @override
   Widget build(BuildContext context) {
     final periodeAsync = ref.watch(periodeBerjalanProvider);
 
     return Scaffold(
-      backgroundColor: Warna.kertas,
+      backgroundColor: Warna.kulit,
       appBar: AppBar(
-        backgroundColor: Warna.kertas,
+        backgroundColor: Warna.kulit,
         elevation: 0,
+        surfaceTintColor: Colors.transparent,
         leading: IconButton(
           icon: const Icon(Icons.arrow_back, color: Warna.tinta),
           onPressed: () => Navigator.of(context).pop(),
@@ -89,8 +94,11 @@ class _LayarKalenderState extends ConsumerState<LayarKalender> {
           'Kalender Tanam',
           style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600, color: Warna.tinta),
         ),
+        bottom: PreferredSize(
+          preferredSize: const Size.fromHeight(1),
+          child: Divider(height: 1, color: Warna.kabupaten),
+        ),
         actions: [
-          // Tombol ke layar pengingat
           TextButton.icon(
             onPressed: () => Navigator.of(context).push(
               MaterialPageRoute(builder: (_) => const LayarPengingat()),
@@ -104,23 +112,55 @@ class _LayarKalenderState extends ConsumerState<LayarKalender> {
         loading: () => const Center(child: CircularProgressIndicator(color: Warna.daun)),
         error: (e, _) => Center(child: Text('Terjadi kesalahan: $e')),
         data: (periodeList) {
-          if (periodeList.isEmpty) return _TidakAdaPeriode();
+          if (periodeList.isEmpty) return const _TidakAdaPeriode();
 
           _periodeTerpilih ??= periodeList.first;
+          final periode = _periodeTerpilih!;
 
-          return Column(
+          return ListView(
+            padding: const EdgeInsets.fromLTRB(16, 12, 16, 32),
             children: [
-              if (periodeList.length > 1)
+              // Pilih periode (kalau lebih dari satu)
+              if (periodeList.length > 1) ...[
                 _PilihPeriode(
                   periodeList: periodeList,
-                  terpilih: _periodeTerpilih!,
+                  terpilih: periode,
                   onPilih: (p) => setState(() => _periodeTerpilih = p),
                 ),
-              _InfoPeriode(periode: _periodeTerpilih!),
-              Expanded(
-                child: ListView(
-                  // ... isi sama seperti sebelumnya
+                const SizedBox(height: 12),
+              ],
+
+              // Info periode aktif
+              _InfoPeriode(periode: periode),
+              const SizedBox(height: 16),
+
+              // Navigasi bulan
+              _NavigasiBuilan(
+                bulan: _bulanDitampilkan,
+                onSebelum: _bulanSebelum,
+                onBerikut: _bulanBerikut,
+              ),
+              const SizedBox(height: 10),
+
+              // Grid kalender
+              Container(
+                padding: const EdgeInsets.all(12),
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(12),
+                  border: Border.all(color: Warna.kabupaten),
                 ),
+                child: _GridKalender(
+                  bulan: _bulanDitampilkan,
+                  periode: periode,
+                ),
+              ),
+              const SizedBox(height: 20),
+
+              // Daftar jadwal bulan ini
+              _DaftarJadwalBulanIni(
+                bulan: _bulanDitampilkan,
+                periode: periode,
               ),
             ],
           );
@@ -143,9 +183,8 @@ class _PilihPeriode extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
+    return SizedBox(
       height: 44,
-      margin: const EdgeInsets.fromLTRB(16, 8, 16, 0),
       child: ListView(
         scrollDirection: Axis.horizontal,
         children: periodeList.map((p) {
@@ -191,7 +230,6 @@ class _InfoPeriode extends StatelessWidget {
     final jadwal = komoditas == 'Padi' ? _jadwalPadi : _jadwalUbi;
     final estimasiPanen = periode.tanggalMulai.add(const Duration(days: 115));
 
-    // Cari kegiatan yang sedang/akan berlangsung
     _JadwalItem? kegiatanAktif;
     for (final j in jadwal) {
       final mulai = j.hariMulai;
@@ -203,7 +241,6 @@ class _InfoPeriode extends StatelessWidget {
     }
 
     return Container(
-      margin: const EdgeInsets.fromLTRB(16, 12, 16, 8),
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
         color: Warna.daun.withOpacity(0.07),
@@ -234,9 +271,11 @@ class _InfoPeriode extends StatelessWidget {
                         decoration: const BoxDecoration(color: Warna.daun, shape: BoxShape.circle),
                       ),
                       const SizedBox(width: 6),
-                      Text(
-                        'Sekarang: ${kegiatanAktif.kegiatan}',
-                        style: const TextStyle(fontSize: 12, color: Warna.daun, fontWeight: FontWeight.w600),
+                      Expanded(
+                        child: Text(
+                          'Sekarang: ${kegiatanAktif.kegiatan}',
+                          style: const TextStyle(fontSize: 12, color: Warna.daun, fontWeight: FontWeight.w600),
+                        ),
                       ),
                     ],
                   ),
@@ -294,7 +333,7 @@ class _NavigasiBuilan extends StatelessWidget {
 }
 
 // ══════════════════════════════════════════════════════════════════════════════
-// GRID KALENDER
+// GRID KALENDER — dengan tap tanggal
 // ══════════════════════════════════════════════════════════════════════════════
 
 class _GridKalender extends StatelessWidget {
@@ -303,11 +342,60 @@ class _GridKalender extends StatelessWidget {
 
   const _GridKalender({required this.bulan, required this.periode});
 
+  void _tapTanggal(BuildContext context, DateTime tgl, List<String> kegiatan) {
+    if (kegiatan.isEmpty) return;
+    showModalBottomSheet(
+      context: context,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
+      ),
+      builder: (_) => Padding(
+        padding: const EdgeInsets.fromLTRB(20, 16, 20, 32),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Center(
+              child: Container(
+                width: 36, height: 4,
+                decoration: BoxDecoration(
+                  color: Warna.kabupaten,
+                  borderRadius: BorderRadius.circular(2),
+                ),
+              ),
+            ),
+            const SizedBox(height: 14),
+            Text(
+              tanggalPanjang(tgl),
+              style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: Warna.tinta),
+            ),
+            const SizedBox(height: 10),
+            ...kegiatan.map((k) => Padding(
+              padding: const EdgeInsets.only(bottom: 8),
+              child: Row(
+                children: [
+                  Container(
+                    width: 8, height: 8,
+                    decoration: const BoxDecoration(color: Warna.daun, shape: BoxShape.circle),
+                  ),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: Text(k, style: const TextStyle(fontSize: 14, color: Warna.tinta)),
+                  ),
+                ],
+              ),
+            )),
+          ],
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final hariAwalBuilan = DateTime(bulan.year, bulan.month, 1);
     final hariAkhirBuilan = DateTime(bulan.year, bulan.month + 1, 0);
-    final offsetAwal = (hariAwalBuilan.weekday % 7); // 0=Minggu
+    final offsetAwal = hariAwalBuilan.weekday % 7; // 0=Minggu
     final today = DateTime.now();
 
     // Hitung tanggal yang punya kegiatan
@@ -320,7 +408,9 @@ class _GridKalender extends StatelessWidget {
           : mulai;
       for (var d = mulai; !d.isAfter(akhir); d = d.add(const Duration(days: 1))) {
         if (d.month == bulan.month && d.year == bulan.year) {
-          tanggalKegiatan.putIfAbsent(DateTime(d.year, d.month, d.day), () => []).add(j.kegiatan);
+          tanggalKegiatan
+              .putIfAbsent(DateTime(d.year, d.month, d.day), () => [])
+              .add(j.kegiatan);
         }
       }
     }
@@ -332,12 +422,15 @@ class _GridKalender extends StatelessWidget {
           children: ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'].map((h) {
             return Expanded(
               child: Center(
-                child: Text(h, style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w600, color: Warna.kulit2)),
+                child: Text(
+                  h,
+                  style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w600, color: Warna.kulit2),
+                ),
               ),
             );
           }).toList(),
         ),
-        const SizedBox(height: 6),
+        const SizedBox(height: 8),
         // Grid hari
         GridView.builder(
           shrinkWrap: true,
@@ -346,57 +439,72 @@ class _GridKalender extends StatelessWidget {
             crossAxisCount: 7,
             childAspectRatio: 1,
             mainAxisSpacing: 4,
-            crossAxisSpacing: 4,
+            crossAxisSpacing: 2,
           ),
           itemCount: offsetAwal + hariAkhirBuilan.day,
-          itemBuilder: (_, i) {
+          itemBuilder: (ctx, i) {
             if (i < offsetAwal) return const SizedBox();
+
             final hari = i - offsetAwal + 1;
             final tgl = DateTime(bulan.year, bulan.month, hari);
-            final isToday = tgl.year == today.year && tgl.month == today.month && tgl.day == today.day;
+            final isToday = tgl.year == today.year &&
+                tgl.month == today.month &&
+                tgl.day == today.day;
             final isTanam = tgl.year == periode.tanggalMulai.year &&
                 tgl.month == periode.tanggalMulai.month &&
                 tgl.day == periode.tanggalMulai.day;
             final kegiatanHariIni = tanggalKegiatan[tgl] ?? [];
             final adaKegiatan = kegiatanHariIni.isNotEmpty;
 
-            return Container(
-              decoration: BoxDecoration(
-                color: isTanam
-                    ? Warna.hutan
-                    : isToday
-                    ? Warna.daun
-                    : adaKegiatan
-                    ? Warna.daun.withOpacity(0.12)
-                    : Colors.transparent,
-                borderRadius: BorderRadius.circular(6),
-                border: isToday || isTanam ? null : Border.all(
-                  color: adaKegiatan ? Warna.daun.withOpacity(0.4) : Colors.transparent,
-                ),
-              ),
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Text(
-                    '$hari',
-                    style: TextStyle(
-                      fontSize: 13,
-                      fontWeight: (isToday || isTanam) ? FontWeight.w700 : FontWeight.normal,
-                      color: (isToday || isTanam) ? Colors.white : Warna.tinta,
-                    ),
+            return GestureDetector(
+              onTap: adaKegiatan
+                  ? () => _tapTanggal(ctx, tgl, kegiatanHariIni)
+                  : null,
+              child: Container(
+                decoration: BoxDecoration(
+                  color: isTanam
+                      ? Warna.hutan
+                      : isToday
+                      ? Warna.daun
+                      : adaKegiatan
+                      ? Warna.daun.withOpacity(0.12)
+                      : Colors.transparent,
+                  borderRadius: BorderRadius.circular(6),
+                  border: (isToday || isTanam)
+                      ? null
+                      : Border.all(
+                    color: adaKegiatan
+                        ? Warna.daun.withOpacity(0.4)
+                        : Colors.transparent,
                   ),
-                  if (adaKegiatan && !isToday && !isTanam)
-                    Container(
-                      width: 4, height: 4,
-                      decoration: const BoxDecoration(color: Warna.daun, shape: BoxShape.circle),
+                ),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Text(
+                      '$hari',
+                      style: TextStyle(
+                        fontSize: 13,
+                        fontWeight: (isToday || isTanam) ? FontWeight.w700 : FontWeight.normal,
+                        color: (isToday || isTanam) ? Colors.white : Warna.tinta,
+                      ),
                     ),
-                ],
+                    if (adaKegiatan && !isToday && !isTanam)
+                      Container(
+                        width: 4, height: 4,
+                        decoration: const BoxDecoration(
+                          color: Warna.daun,
+                          shape: BoxShape.circle,
+                        ),
+                      ),
+                  ],
+                ),
               ),
             );
           },
         ),
         // Legenda
-        const SizedBox(height: 10),
+        const SizedBox(height: 12),
         Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
@@ -445,14 +553,12 @@ class _DaftarJadwalBulanIni extends StatelessWidget {
     final jadwal = periode.komoditas == 'Padi' ? _jadwalPadi : _jadwalUbi;
     final today = DateTime.now();
 
-    // Filter jadwal yang jatuh di bulan ini
     final jadwalBulanIni = <({_JadwalItem item, DateTime tanggalMulai, DateTime tanggalAkhir})>[];
     for (final j in jadwal) {
       final mulai = periode.tanggalMulai.add(Duration(days: j.hariMulai));
       final akhir = j.hariAkhir != null
           ? periode.tanggalMulai.add(Duration(days: j.hariAkhir!))
           : mulai;
-      // Tampilkan jika ada irisan dengan bulan ini
       if (mulai.isBefore(DateTime(bulan.year, bulan.month + 1)) &&
           akhir.isAfter(DateTime(bulan.year, bulan.month, 0))) {
         jadwalBulanIni.add((item: j, tanggalMulai: mulai, tanggalAkhir: akhir));
@@ -486,9 +592,10 @@ class _DaftarJadwalBulanIni extends StatelessWidget {
         const SizedBox(height: 10),
         ...jadwalBulanIni.map((e) {
           final sudahLewat = e.tanggalAkhir.isBefore(today);
-          final sedangBerlangsung = !e.tanggalMulai.isAfter(today) && !e.tanggalAkhir.isBefore(today);
+          final sedangBerlangsung =
+              !e.tanggalMulai.isAfter(today) && !e.tanggalAkhir.isBefore(today);
 
-          String rentangTanggal;
+          final String rentangTanggal;
           if (e.tanggalMulai.day == e.tanggalAkhir.day &&
               e.tanggalMulai.month == e.tanggalAkhir.month) {
             rentangTanggal = tanggalPendek(e.tanggalMulai);
@@ -507,16 +614,13 @@ class _DaftarJadwalBulanIni extends StatelessWidget {
                   ? Warna.kabupaten.withOpacity(0.15)
                   : Colors.white,
               border: Border.all(
-                color: sedangBerlangsung
-                    ? Warna.daun.withOpacity(0.4)
-                    : Warna.kabupaten,
+                color: sedangBerlangsung ? Warna.daun.withOpacity(0.4) : Warna.kabupaten,
               ),
               borderRadius: BorderRadius.circular(8),
             ),
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                // Indikator status
                 Container(
                   width: 4,
                   height: 40,
@@ -555,7 +659,11 @@ class _DaftarJadwalBulanIni extends StatelessWidget {
                               ),
                               child: const Text(
                                 'Sekarang',
-                                style: TextStyle(fontSize: 10, color: Colors.white, fontWeight: FontWeight.w600),
+                                style: TextStyle(
+                                  fontSize: 10,
+                                  color: Colors.white,
+                                  fontWeight: FontWeight.w600,
+                                ),
                               ),
                             ),
                           if (sudahLewat)
@@ -588,6 +696,8 @@ class _DaftarJadwalBulanIni extends StatelessWidget {
 // ══════════════════════════════════════════════════════════════════════════════
 
 class _TidakAdaPeriode extends StatelessWidget {
+  const _TidakAdaPeriode();
+
   @override
   Widget build(BuildContext context) => Center(
     child: Padding(
