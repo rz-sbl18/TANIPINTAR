@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -103,9 +104,9 @@ class _FormJurnalState extends ConsumerState<FormJurnal> {
         catatan:        _catatanCtrl.text.trim().isEmpty ? null : _catatanCtrl.text.trim(),
       );
       if (widget.edit == null) {
-        await tambahJurnal(jurnal);
+        unawaited(tambahJurnal(jurnal));
       } else {
-        await ubahJurnal(jurnal);
+        unawaited(ubahJurnal(jurnal));
       }
       if (mounted) Navigator.of(context).pop(true);
     } catch (e) {

@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -202,7 +203,7 @@ class _LayarPengingatState extends ConsumerState<LayarPengingat> {
         catatan: hasil.catatan,
         notifId: hasil.id,
       );
-      await tambahPengingat(pengingat);
+      unawaited(tambahPengingat(pengingat));
 
       // Jadwalkan notifikasi lokal
       await NotifikasiService.jadwalkan(
@@ -245,7 +246,7 @@ class _LayarPengingatState extends ConsumerState<LayarPengingat> {
     );
     if (ok == true) {
       await NotifikasiService.batalkan(data.notifId);
-      await hapusPengingat(data.id);
+      unawaited(hapusPengingat(data.id));
     }
   }
 }

@@ -1,3 +1,4 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
@@ -60,10 +61,16 @@ class Gerbang extends StatefulWidget {
 class _GerbangState extends State<Gerbang> {
   late Future<FirebaseApp> _siap = _mulai();
 
-  Future<FirebaseApp> _mulai() {
-    return Firebase.initializeApp(
+  Future<FirebaseApp> _mulai() async {
+    final app = await Firebase.initializeApp(
       options: DefaultFirebaseOptions.currentPlatform,
     ).timeout(const Duration(seconds: 60));
+    // Simpan cache lokal agar data yang belum terkirim tidak hilang saat offline/refresh.
+    FirebaseFirestore.instance.settings = const Settings(
+      persistenceEnabled: true,
+      cacheSizeBytes: Settings.CACHE_SIZE_UNLIMITED,
+    );
+    return app;
   }
 
   @override

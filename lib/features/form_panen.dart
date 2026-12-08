@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -89,6 +90,22 @@ class _FormPanenState extends ConsumerState<FormPanen> {
     super.dispose();
   }
 
+  /// Ubah teks berat ke angka. Titik = pemisah ribuan ("1.000" = 1000),
+  /// koma = desimal ("1,5" = 1.5). Mengembalikan null jika formatnya salah.
+  double? _ke(String t) {
+    final bersih = t.replaceAll('.', '').replaceAll(',', '.');
+    final v = double.tryParse(bersih);
+    return (v == null || v.isNaN || v.isInfinite || v < 0) ? null : v;
+  }
+
+  void _salahFormat() {
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(
+        content: Text('Angka tidak benar. Contoh: 1000 atau 1,5'),
+      ),
+    );
+  }
+
   // ── Pilih tanggal ────────────────────────────────────────
   Future<void> _pilihTanggal() async {
     final hasil = await showDatePicker(
@@ -117,16 +134,17 @@ class _FormPanenState extends ConsumerState<FormPanen> {
 
       if (_isPadi) {
         final tKg = _beratKgCtrl.text.trim();
-        if (tKg.isNotEmpty) beratKg = double.parse(tKg.replaceAll(',', '.'));
+        if (tKg.isNotEmpty) beratKg = _ke(tKg);
         final tKrg = _karungCtrl.text.trim();
-        if (tKrg.isNotEmpty) karung = int.parse(tKrg);
+        if (tKrg.isNotEmpty) karung = int.tryParse(tKrg);
+        if (tKg.isNotEmpty && beratKg == null || tKrg.isNotEmpty && karung == null) return _salahFormat();
       } else {
         final tS = _beratSuperCtrl.text.trim();
-        if (tS.isNotEmpty) beratSuper = double.parse(tS.replaceAll(',', '.'));
+        if (tS.isNotEmpty) { beratSuper = _ke(tS); if (beratSuper == null) return _salahFormat(); }
         final tT = _beratToCtrl.text.trim();
-        if (tT.isNotEmpty) beratTo = double.parse(tT.replaceAll(',', '.'));
+        if (tT.isNotEmpty) { beratTo = _ke(tT); if (beratTo == null) return _salahFormat(); }
         final tO = _beratOutCtrl.text.trim();
-        if (tO.isNotEmpty) beratOut = double.parse(tO.replaceAll(',', '.'));
+        if (tO.isNotEmpty) { beratOut = _ke(tO); if (beratOut == null) return _salahFormat(); }
       }
 
       final catatan = _catatanCtrl.text.trim();
@@ -145,7 +163,7 @@ class _FormPanenState extends ConsumerState<FormPanen> {
           beratTo:     beratTo,
           beratOut:    beratOut,
         );
-        await editPanen(edited);
+        unawaited(editPanen(edited));
       } else {
         // Baru
         final id = idBaruSub('periode', periodeId, 'panen');
@@ -161,7 +179,7 @@ class _FormPanenState extends ConsumerState<FormPanen> {
           beratTo:     beratTo,
           beratOut:    beratOut,
         );
-        await simpanPanen(baru);
+        unawaited(simpanPanen(baru));
       }
 
       if (mounted) Navigator.of(context).pop(true);

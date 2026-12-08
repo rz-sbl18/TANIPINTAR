@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/foundation.dart';
@@ -278,23 +279,27 @@ final jurnalProvider = StreamProvider.family<List<JurnalAktivitas>, String>((ref
 Future<void> tambahJurnal(JurnalAktivitas j) async {
   final uid = FirebaseAuth.instance.currentUser?.uid;
   if (uid == null) return;
-  await FirebaseFirestore.instance
+  // Tidak menunggu server agar tidak macet saat offline (ditulis ke antrean lokal).
+  unawaited(FirebaseFirestore.instance
       .collection('users')
       .doc(uid)
       .collection('jurnal')
-      .add(j.keMap());
+      .doc()
+      .set(j.keMap())
+      .catchError((Object e) => debugPrint('Gagal simpan jurnal: $e')));
 }
 
 // Ubah jurnal
 Future<void> ubahJurnal(JurnalAktivitas j) async {
   final uid = FirebaseAuth.instance.currentUser?.uid;
   if (uid == null) return;
-  await FirebaseFirestore.instance
+  unawaited(FirebaseFirestore.instance
       .collection('users')
       .doc(uid)
       .collection('jurnal')
       .doc(j.id)
-      .update(j.keMap());
+      .update(j.keMap())
+      .catchError((Object e) => debugPrint('Gagal ubah jurnal: $e')));
 }
 
 // Hapus jurnal (soft delete)
@@ -332,11 +337,15 @@ final pengingatProvider = StreamProvider<List<Pengingat>>((ref) {
 Future<String> tambahPengingat(Pengingat p) async {
   final uid = FirebaseAuth.instance.currentUser?.uid;
   if (uid == null) return '';
-  final ref = await FirebaseFirestore.instance
+  final ref = FirebaseFirestore.instance
       .collection('users')
       .doc(uid)
       .collection('pengingat')
-      .add(p.keMap());
+      .doc();
+  // Tidak menunggu server agar tidak macet saat offline.
+  unawaited(ref
+      .set(p.keMap())
+      .catchError((Object e) => debugPrint('Gagal simpan pengingat: $e')));
   return ref.id;
 }
 
