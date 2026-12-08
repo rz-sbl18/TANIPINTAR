@@ -82,6 +82,7 @@ class _RangkaState extends State<Rangka> {
                       ),
                     ),
                   ),
+                  const _PenandaBelumTerkirim(),
                   GestureDetector(
                     onTap: () => Navigator.of(context).push(
                       MaterialPageRoute(builder: (_) => const LayarProfil()),
@@ -133,6 +134,47 @@ class _RangkaState extends State<Rangka> {
       bottomNavigationBar: NavbarBawah(
         terpilih: _tab,
         saatDipilih: (i) => setState(() => _tab = i),
+      ),
+    );
+  }
+}
+
+class _PenandaBelumTerkirim extends ConsumerWidget {
+  const _PenandaBelumTerkirim();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final pending = ref
+        .watch(adaDataBelumTerkirimProvider)
+        .maybeWhen(data: (v) => v, orElse: () => false);
+    if (!pending) return const SizedBox.shrink();
+    return Padding(
+      padding: const EdgeInsets.only(right: 8),
+      child: Tooltip(
+        message: 'Disimpan di perangkat, menunggu sinyal internet untuk dikirim',
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+          decoration: BoxDecoration(
+            color: Warna.emas.withOpacity(0.16),
+            borderRadius: BorderRadius.circular(999),
+            border: Border.all(color: Warna.emas.withOpacity(0.5)),
+          ),
+          child: const Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(Icons.cloud_upload_outlined, size: 14, color: Warna.emas),
+              SizedBox(width: 4),
+              Text(
+                'Belum terkirim',
+                style: TextStyle(
+                  fontSize: 11,
+                  fontWeight: FontWeight.w700,
+                  color: Warna.tinta,
+                ),
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }

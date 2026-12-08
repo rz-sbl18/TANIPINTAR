@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/date_symbol_data_local.dart';
 
 import 'features/layar_splash.dart';
+import 'core/notifikasi_ui.dart';
 import 'core/tema.dart';
 import 'features/layar_masuk.dart';
 import 'features/rangka.dart';
@@ -27,6 +28,7 @@ class TaniPintarApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'TANIPINTAR',
+      scaffoldMessengerKey: messengerKey,
       debugShowCheckedModeBanner: false,
       theme: buatTema(),
       darkTheme: buatTemaGelap(),

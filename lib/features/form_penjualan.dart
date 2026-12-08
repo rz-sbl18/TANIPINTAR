@@ -82,9 +82,9 @@ class _FormPenjualanState extends ConsumerState<FormPenjualan> {
     );
 
     if (_modeEdit) {
-      unawaited(editPenjualan(penjualan).catchError(debugPrint));
+      unawaited(editPenjualan(penjualan).catchError((Object e) => debugPrint('$e')));
     } else {
-      unawaited(simpanPenjualan(penjualan).catchError(debugPrint));
+      unawaited(simpanPenjualan(penjualan).catchError((Object e) => debugPrint('$e')));
     }
 
     if (mounted) Navigator.of(context).pop();

@@ -1,9 +1,9 @@
 import 'dart:async';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../core/notifikasi_ui.dart';
 import 'model.dart';
 
 CollectionReference<Map<String, dynamic>> _koleksi(String nama) {
@@ -30,6 +30,98 @@ String idBaru(String koleksi) => _koleksi(koleksi).doc().id;
 String idBaruSub(String induk, String idInduk, String nama) =>
     _subkoleksi(induk, idInduk, nama).doc().id;
 
+// ─── Status Sinkronisasi (belum terkirim ke server) ───────────────────────────
+
+/// Mengembalikan true bila ada dokumen utama (lahan/periode/jurnal/pengingat)
+/// yang masih berada di antrean lokal dan belum terkirim ke server Firestore.
+final adaDataBelumTerkirimProvider = StreamProvider.autoDispose<bool>((ref) {
+  final auth = ref.watch(authProvider);
+  final uid = auth.asData?.value?.uid ?? FirebaseAuth.instance.currentUser?.uid;
+  if (uid == null) return Stream.value(false);
+
+  final userDoc = FirebaseFirestore.instance.collection('users').doc(uid);
+  final namaKoleksi = ['lahan', 'periode', 'jurnal', 'pengingat'];
+  final controller = StreamController<bool>();
+  final status = <String, bool>{};
+  final subs = <StreamSubscription<QuerySnapshot<Map<String, dynamic>>>>[];
+  final subPeriode = <String, List<StreamSubscription<QuerySnapshot<Map<String, dynamic>>>>>{};
+
+  void pancarkan() {
+    if (!controller.isClosed) {
+      controller.add(status.values.any((v) => v));
+    }
+  }
+
+  for (final k in namaKoleksi) {
+    status[k] = false;
+    subs.add(
+      userDoc
+          .collection(k)
+          .snapshots(includeMetadataChanges: true)
+          .listen((snap) {
+        final pending = snap.metadata.hasPendingWrites;
+        var berubah = status[k] != pending;
+        status[k] = pending;
+
+        if (k == 'periode') {
+          final idAktif = snap.docs.map((d) => d.id).toSet();
+          for (final idLama in subPeriode.keys.toList()) {
+            if (!idAktif.contains(idLama)) {
+              for (final s in subPeriode.remove(idLama)!) {
+                s.cancel();
+              }
+              for (final sub in ['biaya', 'panen', 'penjualan']) {
+                if (status.remove('$idLama/$sub') == true) berubah = true;
+              }
+            }
+          }
+          for (final id in idAktif) {
+            if (!subPeriode.containsKey(id)) {
+              final daftarSub = <StreamSubscription<QuerySnapshot<Map<String, dynamic>>>>[];
+              for (final sub in ['biaya', 'panen', 'penjualan']) {
+                final kunci = '$id/$sub';
+                status[kunci] = false;
+                daftarSub.add(
+                  userDoc
+                      .collection('periode')
+                      .doc(id)
+                      .collection(sub)
+                      .snapshots(includeMetadataChanges: true)
+                      .listen((subSnap) {
+                    final subPending = subSnap.metadata.hasPendingWrites;
+                    if (status[kunci] != subPending) {
+                      status[kunci] = subPending;
+                      pancarkan();
+                    }
+                  }, onError: (_) {}),
+                );
+              }
+              subPeriode[id] = daftarSub;
+            }
+          }
+        }
+
+        if (berubah) pancarkan();
+      }, onError: (_) {}),
+    );
+  }
+  controller.add(false);
+
+  ref.onDispose(() {
+    for (final s in subs) {
+      s.cancel();
+    }
+    for (final daftar in subPeriode.values) {
+      for (final s in daftar) {
+        s.cancel();
+      }
+    }
+    controller.close();
+  });
+
+  return controller.stream.distinct();
+});
+
 // ─── Auth ─────────────────────────────────────────────────────────────────────
 
 final authProvider = StreamProvider<User?>((ref) {
@@ -40,7 +132,7 @@ final authProvider = StreamProvider<User?>((ref) {
 
 Future<void> simpanLahan(Lahan l) {
   return _koleksi('lahan').doc(l.id).set(l.toMap()).catchError((Object e) {
-    debugPrint('Gagal simpan lahan: $e');
+    laporGagalSimpan('menyimpan lahan', e);
   });
 }
 
@@ -49,7 +141,7 @@ Future<void> editLahan(Lahan l) {
       .doc(l.id)
       .update(l.toMapEdit())
       .catchError((Object e) {
-    debugPrint('Gagal edit lahan: $e');
+    laporGagalSimpan('mengubah lahan', e);
   });
 }
 
@@ -58,7 +150,7 @@ Future<void> hapusLahan(String id) {
       .doc(id)
       .update({'terhapus': true})
       .catchError((Object e) {
-    debugPrint('Gagal hapus lahan: $e');
+    laporGagalSimpan('menghapus lahan', e);
   });
 }
 
@@ -75,7 +167,7 @@ final lahanProvider = StreamProvider.autoDispose<List<Lahan>>((ref) {
 
 Future<void> simpanPeriode(Periode p) {
   return _koleksi('periode').doc(p.id).set(p.toMap()).catchError((Object e) {
-    debugPrint('Gagal simpan periode: $e');
+    laporGagalSimpan('menyimpan musim', e);
   });
 }
 
@@ -110,7 +202,7 @@ Future<void> simpanBiaya(Biaya b) {
       .doc(b.id)
       .set(b.toMap())
       .catchError((Object e) {
-    debugPrint('Gagal simpan biaya: $e');
+    laporGagalSimpan('menyimpan biaya', e);
   });
 }
 
@@ -119,7 +211,7 @@ Future<void> editBiaya(Biaya b) {
       .doc(b.id)
       .update(b.toMapEdit())
       .catchError((Object e) {
-    debugPrint('Gagal edit biaya: $e');
+    laporGagalSimpan('mengubah biaya', e);
   });
 }
 
@@ -128,7 +220,7 @@ Future<void> hapusBiaya(String periodeId, String id) {
       .doc(id)
       .update({'terhapus': true})
       .catchError((Object e) {
-    debugPrint('Gagal hapus biaya: $e');
+    laporGagalSimpan('menghapus biaya', e);
   });
 }
 
@@ -164,16 +256,19 @@ final periodeSelesaiProvider = StreamProvider.autoDispose<List<Periode>>((ref) {
 Future<void> selesaikanPeriode(String periodeId) async {
   final uid = FirebaseAuth.instance.currentUser?.uid;
   if (uid == null) return;
-  FirebaseFirestore.instance
-      .collection('users')
-      .doc(uid)
-      .collection('periode')
-      .doc(periodeId)
-      .update({
-    'status': 'selesai',
-    'tanggalSelesai': Timestamp.fromDate(DateTime.now()),
-  })
-      .catchError(debugPrint);
+  unawaited(
+    FirebaseFirestore.instance
+        .collection('users')
+        .doc(uid)
+        .collection('periode')
+        .doc(periodeId)
+        .update({
+      'status': 'selesai',
+      'tanggalSelesai': Timestamp.fromDate(DateTime.now()),
+    }).catchError((Object e) {
+      laporGagalSimpan('menyelesaikan musim', e);
+    }),
+  );
 }
 // ─── Panen ───────────────────────────────────────────────────────────────────
 
@@ -182,7 +277,7 @@ Future<void> simpanPanen(Panen p) {
       .doc(p.id)
       .set(p.toMap())
       .catchError((Object e) {
-    debugPrint('Gagal simpan panen: $e');
+    laporGagalSimpan('menyimpan panen', e);
   });
 }
 
@@ -191,7 +286,7 @@ Future<void> editPanen(Panen p) {
       .doc(p.id)
       .update(p.toMapEdit())
       .catchError((Object e) {
-    debugPrint('Gagal edit panen: $e');
+    laporGagalSimpan('mengubah panen', e);
   });
 }
 
@@ -200,7 +295,7 @@ Future<void> hapusPanen(String periodeId, String id) {
       .doc(id)
       .update({'terhapus': true})
       .catchError((Object e) {
-    debugPrint('Gagal hapus panen: $e');
+    laporGagalSimpan('menghapus panen', e);
   });
 }
 
@@ -224,7 +319,7 @@ Future<void> simpanPenjualan(Penjualan p) {
       .doc(p.id)
       .set(p.keMap())
       .catchError((Object e) {
-    debugPrint('Gagal simpan penjualan: $e');
+    laporGagalSimpan('menyimpan penjualan', e);
   });
 }
 
@@ -233,7 +328,7 @@ Future<void> editPenjualan(Penjualan p) {
       .doc(p.id)
       .update(p.keMapEdit())
       .catchError((Object e) {
-    debugPrint('Gagal edit penjualan: $e');
+    laporGagalSimpan('mengubah penjualan', e);
   });
 }
 
@@ -242,7 +337,7 @@ Future<void> hapusPenjualan(String periodeId, String id) {
       .doc(id)
       .update({'terhapus': true})
       .catchError((Object e) {
-    debugPrint('Gagal hapus penjualan: $e');
+    laporGagalSimpan('menghapus penjualan', e);
   });
 }
 
@@ -286,7 +381,7 @@ Future<void> tambahJurnal(JurnalAktivitas j) async {
       .collection('jurnal')
       .doc()
       .set(j.keMap())
-      .catchError((Object e) => debugPrint('Gagal simpan jurnal: $e')));
+      .catchError((Object e) => laporGagalSimpan('menyimpan jurnal', e)));
 }
 
 // Ubah jurnal
@@ -299,19 +394,23 @@ Future<void> ubahJurnal(JurnalAktivitas j) async {
       .collection('jurnal')
       .doc(j.id)
       .update(j.keMap())
-      .catchError((Object e) => debugPrint('Gagal ubah jurnal: $e')));
+      .catchError((Object e) => laporGagalSimpan('mengubah jurnal', e)));
 }
 
 // Hapus jurnal (soft delete)
 Future<void> hapusJurnal(String id) async {
   final uid = FirebaseAuth.instance.currentUser?.uid;
   if (uid == null) return;
-  await FirebaseFirestore.instance
-      .collection('users')
-      .doc(uid)
-      .collection('jurnal')
-      .doc(id)
-      .update({'terhapus': true});
+  unawaited(
+    FirebaseFirestore.instance
+        .collection('users')
+        .doc(uid)
+        .collection('jurnal')
+        .doc(id)
+        .update({'terhapus': true}).catchError((Object e) {
+      laporGagalSimpan('menghapus jurnal', e);
+    }),
+  );
 }
 
 int totalPenjualan(List<Penjualan> daftar) =>
@@ -345,17 +444,21 @@ Future<String> tambahPengingat(Pengingat p) async {
   // Tidak menunggu server agar tidak macet saat offline.
   unawaited(ref
       .set(p.keMap())
-      .catchError((Object e) => debugPrint('Gagal simpan pengingat: $e')));
+      .catchError((Object e) => laporGagalSimpan('menyimpan pengingat', e)));
   return ref.id;
 }
 
 Future<void> hapusPengingat(String id) async {
   final uid = FirebaseAuth.instance.currentUser?.uid;
   if (uid == null) return;
-  await FirebaseFirestore.instance
-      .collection('users')
-      .doc(uid)
-      .collection('pengingat')
-      .doc(id)
-      .update({'terhapus': true});
+  unawaited(
+    FirebaseFirestore.instance
+        .collection('users')
+        .doc(uid)
+        .collection('pengingat')
+        .doc(id)
+        .update({'terhapus': true}).catchError((Object e) {
+      laporGagalSimpan('menghapus pengingat', e);
+    }),
+  );
 }

@@ -218,7 +218,7 @@ class _FormPanenState extends ConsumerState<FormPanen> {
 
     setState(() => _menyimpan = true);
     try {
-      await hapusPanen(widget.periode.id, widget.panenAwal!.id);
+      unawaited(hapusPanen(widget.periode.id, widget.panenAwal!.id));
       if (mounted) Navigator.of(context).pop(true);
     } catch (e) {
       if (mounted) {

@@ -73,14 +73,40 @@ class _KartuLahan extends ConsumerWidget {
   final Lahan lahan;
   const _KartuLahan({required this.lahan});
 
-  Future<void> _konfirmasiHapus(BuildContext context) async {
+  Future<void> _konfirmasiHapus(
+      BuildContext context, List<Periode> musimBerjalan) async {
+    if (musimBerjalan.isNotEmpty) {
+      final daftarMusim =
+          musimBerjalan.map((p) => p.labelKomoditas).join(', ');
+      await showDialog<void>(
+        context: context,
+        builder: (ctx) => AlertDialog(
+          title: const Text('Tidak bisa menghapus lahan',
+              style: TextStyle(fontWeight: FontWeight.w700)),
+          content: Text(
+            'Lahan "${lahan.nama}" masih memiliki musim yang sedang berjalan ($daftarMusim). '
+            'Selesaikan musim tersebut terlebih dahulu sebelum menghapus lahan.',
+            style: const TextStyle(fontSize: 14),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(ctx),
+              child: const Text('Mengerti',
+                  style: TextStyle(fontWeight: FontWeight.w700)),
+            ),
+          ],
+        ),
+      );
+      return;
+    }
+
     final yakin = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
         title: const Text('Hapus lahan?',
             style: TextStyle(fontWeight: FontWeight.w700)),
         content: Text(
-          'Lahan "${lahan.nama}" akan disembunyikan. Data tidak langsung hilang.',
+          'Lahan "${lahan.nama}" akan disembunyikan. Riwayat musim yang sudah selesai tetap tersimpan di Laporan.',
           style: const TextStyle(fontSize: 14),
         ),
         actions: [
@@ -223,7 +249,7 @@ class _KartuLahan extends ConsumerWidget {
                       tooltip: 'Edit lahan',
                     ),
                     IconButton(
-                      onPressed: () => _konfirmasiHapus(context),
+                      onPressed: () => _konfirmasiHapus(context, musimLahan),
                       icon: const Icon(Icons.delete_outline,
                           size: 18, color: Warna.bahaya),
                       padding: EdgeInsets.zero,
