@@ -59,7 +59,7 @@ class AppTheme {
         elevation: 0,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(14),
-          side: BorderSide(color: AppColors.soil.withOpacity(0.10)),
+          side: BorderSide(color: AppColors.soil.withValues(alpha: 0.10)),
         ),
         margin: EdgeInsets.zero,
       ),

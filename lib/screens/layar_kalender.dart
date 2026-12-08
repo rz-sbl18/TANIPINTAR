@@ -243,8 +243,8 @@ class _InfoPeriode extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: Warna.daun.withOpacity(0.07),
-        border: Border.all(color: Warna.daun.withOpacity(0.3)),
+        color: Warna.daun.withValues(alpha: 0.07),
+        border: Border.all(color: Warna.daun.withValues(alpha: 0.3)),
         borderRadius: BorderRadius.circular(10),
       ),
       child: Row(
@@ -467,14 +467,14 @@ class _GridKalender extends StatelessWidget {
                       : isToday
                       ? Warna.daun
                       : adaKegiatan
-                      ? Warna.daun.withOpacity(0.12)
+                      ? Warna.daun.withValues(alpha: 0.12)
                       : Colors.transparent,
                   borderRadius: BorderRadius.circular(6),
                   border: (isToday || isTanam)
                       ? null
                       : Border.all(
                     color: adaKegiatan
-                        ? Warna.daun.withOpacity(0.4)
+                        ? Warna.daun.withValues(alpha: 0.4)
                         : Colors.transparent,
                   ),
                 ),
@@ -512,7 +512,7 @@ class _GridKalender extends StatelessWidget {
             const SizedBox(width: 16),
             _Legenda(warna: Warna.daun, label: 'Hari ini'),
             const SizedBox(width: 16),
-            _Legenda(warna: Warna.daun.withOpacity(0.3), label: 'Ada kegiatan'),
+            _Legenda(warna: Warna.daun.withValues(alpha: 0.3), label: 'Ada kegiatan'),
           ],
         ),
       ],
@@ -609,12 +609,12 @@ class _DaftarJadwalBulanIni extends StatelessWidget {
             padding: const EdgeInsets.all(12),
             decoration: BoxDecoration(
               color: sedangBerlangsung
-                  ? Warna.daun.withOpacity(0.07)
+                  ? Warna.daun.withValues(alpha: 0.07)
                   : sudahLewat
-                  ? Warna.kabupaten.withOpacity(0.15)
+                  ? Warna.kabupaten.withValues(alpha: 0.15)
                   : Colors.white,
               border: Border.all(
-                color: sedangBerlangsung ? Warna.daun.withOpacity(0.4) : Warna.kabupaten,
+                color: sedangBerlangsung ? Warna.daun.withValues(alpha: 0.4) : Warna.kabupaten,
               ),
               borderRadius: BorderRadius.circular(8),
             ),

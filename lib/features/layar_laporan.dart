@@ -98,7 +98,7 @@ class _DaftarPeriode extends ConsumerWidget {
         return ListView.separated(
           padding: const EdgeInsets.all(16),
           itemCount: daftarPeriode.length,
-          separatorBuilder: (_, __) => const SizedBox(height: 12),
+          separatorBuilder: (_, _) => const SizedBox(height: 12),
           itemBuilder: (context, i) =>
               _KartuLaporan(periode: daftarPeriode[i]),
         );
@@ -122,13 +122,13 @@ class _KartuLaporan extends ConsumerWidget {
 
     return biayaAsync.when(
       loading: () => const SizedBox.shrink(),
-      error: (_, __) => const SizedBox.shrink(),
+      error: (_, _) => const SizedBox.shrink(),
       data: (daftarBiaya) => panenAsync.when(
         loading: () => const SizedBox.shrink(),
-        error: (_, __) => const SizedBox.shrink(),
+        error: (_, _) => const SizedBox.shrink(),
         data: (daftarPanen) => penjualanAsync.when(
           loading: () => const SizedBox.shrink(),
-          error: (_, __) => const SizedBox.shrink(),
+          error: (_, _) => const SizedBox.shrink(),
           data: (daftarPenjualan) {
             final totalBiayaSudah =
             Hitung.totalBiaya(daftarBiaya.map((b) => b.jumlah));

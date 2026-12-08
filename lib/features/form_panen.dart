@@ -422,9 +422,9 @@ class _KartuInfo extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: aksen.withOpacity(0.08),
+        color: aksen.withValues(alpha: 0.08),
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: aksen.withOpacity(0.25)),
+        border: Border.all(color: aksen.withValues(alpha: 0.25)),
       ),
       child: Row(
         children: [

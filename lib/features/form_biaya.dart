@@ -210,7 +210,7 @@ class _FormBiayaState extends ConsumerState<FormBiaya> {
                     padding: const EdgeInsets.symmetric(
                         horizontal: 12, vertical: 10),
                     decoration: BoxDecoration(
-                      color: _warna.withOpacity(0.08),
+                      color: _warna.withValues(alpha: 0.08),
                       borderRadius: BorderRadius.circular(10),
                     ),
                     child: Row(
@@ -242,7 +242,7 @@ class _FormBiayaState extends ConsumerState<FormBiaya> {
                     child: ListView.separated(
                       scrollDirection: Axis.horizontal,
                       itemCount: jenisBiayaList.length,
-                      separatorBuilder: (_, __) => const SizedBox(width: 8),
+                      separatorBuilder: (_, _) => const SizedBox(width: 8),
                       itemBuilder: (_, i) {
                         final dipilih = i == _jenisIndex;
                         return GestureDetector(
@@ -319,7 +319,7 @@ class _FormBiayaState extends ConsumerState<FormBiaya> {
                     Container(
                       padding: const EdgeInsets.all(14),
                       decoration: BoxDecoration(
-                        color: _warna.withOpacity(0.08),
+                        color: _warna.withValues(alpha: 0.08),
                         borderRadius: BorderRadius.circular(10),
                       ),
                       child: Row(
@@ -411,10 +411,10 @@ class _FormBiayaState extends ConsumerState<FormBiaya> {
                       padding: const EdgeInsets.symmetric(
                           horizontal: 12, vertical: 10),
                       decoration: BoxDecoration(
-                        color: Warna.bahaya.withOpacity(0.08),
+                        color: Warna.bahaya.withValues(alpha: 0.08),
                         borderRadius: BorderRadius.circular(10),
                         border: Border.all(
-                            color: Warna.bahaya.withOpacity(0.3)),
+                            color: Warna.bahaya.withValues(alpha: 0.3)),
                       ),
                       child: Row(
                         children: [
@@ -512,8 +512,8 @@ class _TombolStepper extends StatelessWidget {
         width: 40,
         height: 40,
         decoration: BoxDecoration(
-          color: warna.withOpacity(0.08),
-          border: Border.all(color: warna.withOpacity(0.4), width: 1.5),
+          color: warna.withValues(alpha: 0.08),
+          border: Border.all(color: warna.withValues(alpha: 0.4), width: 1.5),
           borderRadius: BorderRadius.circular(10),
         ),
         child: Icon(ikon, size: 20, color: warna),

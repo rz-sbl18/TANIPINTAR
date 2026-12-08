@@ -155,9 +155,9 @@ class _PenandaBelumTerkirim extends ConsumerWidget {
         child: Container(
           padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
           decoration: BoxDecoration(
-            color: Warna.emas.withOpacity(0.16),
+            color: Warna.emas.withValues(alpha: 0.16),
             borderRadius: BorderRadius.circular(999),
-            border: Border.all(color: Warna.emas.withOpacity(0.5)),
+            border: Border.all(color: Warna.emas.withValues(alpha: 0.5)),
           ),
           child: const Row(
             mainAxisSize: MainAxisSize.min,
@@ -560,7 +560,7 @@ class _ShortcutBeranda extends StatelessWidget {
                   width: 40,
                   height: 40,
                   decoration: BoxDecoration(
-                    color: Warna.daun.withOpacity(0.1),
+                    color: Warna.daun.withValues(alpha: 0.1),
                     borderRadius: BorderRadius.circular(10),
                   ),
                   child: Icon(ikon, color: Warna.daun, size: 22),
@@ -636,11 +636,21 @@ class _LayarProfilState extends State<LayarProfil> {
       }
     } on FirebaseAuthException catch (e) {
       String msg = 'Gagal mengubah kata sandi.';
-      if (e.code == 'wrong-password' || e.code == 'invalid-credential') msg = 'Kata sandi lama tidak benar.';
-      else if (e.code == 'network-request-failed') msg = 'Tidak ada koneksi internet.';
-      if (mounted) setState(() { _pesan = msg; _pesanBerhasil = false; });
+      if (e.code == 'wrong-password' || e.code == 'invalid-credential') {
+        msg = 'Kata sandi lama tidak benar.';
+      } else if (e.code == 'network-request-failed') {
+        msg = 'Tidak ada koneksi internet.';
+      }
+      if (mounted) {
+        setState(() {
+          _pesan = msg;
+          _pesanBerhasil = false;
+        });
+      }
     } finally {
-      if (mounted) setState(() => _sibuk = false);
+      if (mounted) {
+        setState(() => _sibuk = false);
+      }
     }
   }
 
@@ -829,20 +839,19 @@ class _LayarProfilState extends State<LayarProfil> {
 class _BarisProfil extends StatelessWidget {
   final String label;
   final String nilai;
-  final bool warnaHijau;
-  const _BarisProfil({required this.label, required this.nilai, this.warnaHijau = false});
+  const _BarisProfil({required this.label, required this.nilai});
 
   @override
   Widget build(BuildContext context) {
     return Container(
       padding: const EdgeInsets.symmetric(vertical: 12),
-      decoration: BoxDecoration(border: Border(bottom: BorderSide(color: Warna.kabupaten))),
+      decoration: const BoxDecoration(border: Border(bottom: BorderSide(color: Warna.kabupaten))),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           SizedBox(width: 130, child: Text(label, style: const TextStyle(fontSize: 14, color: Warna.kulit2))),
           Expanded(
-            child: Text(nilai, style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: warnaHijau ? Warna.daun : Warna.tinta)),
+            child: Text(nilai, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: Warna.tinta)),
           ),
         ],
       ),

@@ -171,7 +171,7 @@ class _KartuLahan extends ConsumerWidget {
       decoration: BoxDecoration(
         color: Warna.kertas,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: Warna.kabupaten.withOpacity(0.5)),
+        border: Border.all(color: Warna.kabupaten.withValues(alpha: 0.5)),
       ),
       child: Padding(
         padding: const EdgeInsets.fromLTRB(16, 14, 14, 14),
@@ -205,8 +205,8 @@ class _KartuLahan extends ConsumerWidget {
                                 horizontal: 7, vertical: 2),
                             decoration: BoxDecoration(
                               color: sewa
-                                  ? Warna.emas.withOpacity(0.12)
-                                  : Warna.daun.withOpacity(0.1),
+                                  ? Warna.emas.withValues(alpha: 0.12)
+                                  : Warna.daun.withValues(alpha: 0.1),
                               borderRadius: BorderRadius.circular(6),
                             ),
                             child: Text(

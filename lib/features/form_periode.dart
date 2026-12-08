@@ -122,7 +122,7 @@ class _FormPeriodeState extends State<FormPeriode> {
                         color: Warna.kertas,
                         borderRadius: BorderRadius.circular(12),
                         border: Border.all(
-                            color: Warna.kabupaten.withOpacity(0.5)),
+                            color: Warna.kabupaten.withValues(alpha: 0.5)),
                       ),
                       child: Row(
                         children: [
@@ -130,7 +130,7 @@ class _FormPeriodeState extends State<FormPeriode> {
                             width: 40,
                             height: 40,
                             decoration: BoxDecoration(
-                              color: _warna.withOpacity(0.1),
+                              color: _warna.withValues(alpha: 0.1),
                               borderRadius: BorderRadius.circular(10),
                             ),
                             child: Icon(Icons.grass_rounded,
@@ -267,10 +267,10 @@ class _FormPeriodeState extends State<FormPeriode> {
                         padding: const EdgeInsets.symmetric(
                             horizontal: 12, vertical: 10),
                         decoration: BoxDecoration(
-                          color: Warna.emas.withOpacity(0.1),
+                          color: Warna.emas.withValues(alpha: 0.1),
                           borderRadius: BorderRadius.circular(10),
                           border: Border.all(
-                              color: Warna.emas.withOpacity(0.3)),
+                              color: Warna.emas.withValues(alpha: 0.3)),
                         ),
                         child: Row(
                           crossAxisAlignment:
@@ -279,7 +279,7 @@ class _FormPeriodeState extends State<FormPeriode> {
                             Icon(Icons.info_outline_rounded,
                                 size: 15,
                                 color: Warna.emas
-                                    .withOpacity(0.8)),
+                                    .withValues(alpha: 0.8)),
                             const SizedBox(width: 8),
                             const Expanded(
                               child: Text(
@@ -303,11 +303,11 @@ class _FormPeriodeState extends State<FormPeriode> {
                         padding: const EdgeInsets.symmetric(
                             horizontal: 12, vertical: 10),
                         decoration: BoxDecoration(
-                          color: Warna.bahaya.withOpacity(0.08),
+                          color: Warna.bahaya.withValues(alpha: 0.08),
                           borderRadius: BorderRadius.circular(10),
                           border: Border.all(
                               color:
-                              Warna.bahaya.withOpacity(0.3)),
+                              Warna.bahaya.withValues(alpha: 0.3)),
                         ),
                         child: Row(
                           children: [

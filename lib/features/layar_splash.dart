@@ -87,7 +87,7 @@ class _LayarSplashState extends State<LayarSplash>
                           width: 80,
                           height: 80,
                           decoration: BoxDecoration(
-                            color: Warna.tunas.withOpacity(0.18),
+                            color: Warna.tunas.withValues(alpha: 0.18),
                             shape: BoxShape.circle,
                           ),
                           child: const Icon(
@@ -115,7 +115,7 @@ class _LayarSplashState extends State<LayarSplash>
                           'Dari menanam hingga mengetahui keuntungan',
                           style: TextStyle(
                             fontSize: 13,
-                            color: Colors.white.withOpacity(0.65),
+                            color: Colors.white.withValues(alpha: 0.65),
                             letterSpacing: 0.3,
                           ),
                         ),
@@ -137,7 +137,7 @@ class _LayarSplashState extends State<LayarSplash>
                     textAlign: TextAlign.center,
                     style: TextStyle(
                       fontSize: 11,
-                      color: Colors.white.withOpacity(0.4),
+                      color: Colors.white.withValues(alpha: 0.4),
                       letterSpacing: 1,
                     ),
                   ),
@@ -159,7 +159,7 @@ class _PadiPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final paint = Paint()
-      ..color = Warna.daun.withOpacity(0.18)
+      ..color = Warna.daun.withValues(alpha: 0.18)
       ..style = PaintingStyle.stroke
       ..strokeWidth = 1.5
       ..strokeCap = StrokeCap.round;
@@ -189,7 +189,7 @@ class _PadiPainter extends CustomPainter {
       if (progress > 0.5) {
         final bulirOpacity = ((progress - 0.5) / 0.5).clamp(0.0, 1.0);
         final bulirPaint = Paint()
-          ..color = Warna.emas.withOpacity(0.22 * bulirOpacity)
+          ..color = Warna.emas.withValues(alpha: 0.22 * bulirOpacity)
           ..style = PaintingStyle.fill;
 
         canvas.drawCircle(

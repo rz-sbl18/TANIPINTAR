@@ -42,7 +42,7 @@ class LayarBiaya extends ConsumerWidget {
                 color: Warna.kertas,
                 borderRadius: BorderRadius.circular(16),
                 border:
-                Border.all(color: Warna.kabupaten.withOpacity(0.5)),
+                Border.all(color: Warna.kabupaten.withValues(alpha: 0.5)),
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -169,7 +169,7 @@ class _KartuBiaya extends StatelessWidget {
       decoration: BoxDecoration(
         color: Warna.kertas,
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: Warna.kabupaten.withOpacity(0.5)),
+        border: Border.all(color: Warna.kabupaten.withValues(alpha: 0.5)),
       ),
       padding: const EdgeInsets.fromLTRB(14, 12, 10, 12),
       child: Row(
@@ -180,7 +180,7 @@ class _KartuBiaya extends StatelessWidget {
             padding:
             const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
             decoration: BoxDecoration(
-              color: warna.withOpacity(0.1),
+              color: warna.withValues(alpha: 0.1),
               borderRadius: BorderRadius.circular(8),
             ),
             child: Text(

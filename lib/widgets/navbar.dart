@@ -35,11 +35,11 @@ class NavbarBawah extends StatelessWidget {
       decoration: BoxDecoration(
         color: Colors.white,
         border: Border(
-          top: BorderSide(color: Warna.tinta.withOpacity(0.09)),
+          top: BorderSide(color: Warna.tinta.withValues(alpha: 0.09)),
         ),
         boxShadow: [
           BoxShadow(
-            color: Warna.tinta.withOpacity(0.06),
+            color: Warna.tinta.withValues(alpha: 0.06),
             blurRadius: 24,
             offset: const Offset(0, -4),
           ),
@@ -97,7 +97,7 @@ class _NavItem extends StatelessWidget {
                   shape: BoxShape.circle,
                   boxShadow: [
                     BoxShadow(
-                      color: Warna.tinta.withOpacity(0.28),
+                      color: Warna.tinta.withValues(alpha: 0.28),
                       blurRadius: 14,
                       offset: const Offset(0, 4),
                     ),

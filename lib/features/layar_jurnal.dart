@@ -171,7 +171,7 @@ class _KartuJurnal extends StatelessWidget {
                 width: 38,
                 height: 38,
                 decoration: BoxDecoration(
-                  color: Warna.daun.withOpacity(0.1),
+                  color: Warna.daun.withValues(alpha: 0.1),
                   borderRadius: BorderRadius.circular(8),
                 ),
                 child: Icon(

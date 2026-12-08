@@ -214,10 +214,10 @@ class _FormLahanState extends State<FormLahan> {
                         padding: const EdgeInsets.symmetric(
                             horizontal: 12, vertical: 10),
                         decoration: BoxDecoration(
-                          color: Warna.bahaya.withOpacity(0.08),
+                          color: Warna.bahaya.withValues(alpha: 0.08),
                           borderRadius: BorderRadius.circular(10),
                           border: Border.all(
-                              color: Warna.bahaya.withOpacity(0.3)),
+                              color: Warna.bahaya.withValues(alpha: 0.3)),
                         ),
                         child: Row(
                           children: [

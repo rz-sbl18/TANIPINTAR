@@ -305,7 +305,7 @@ Future<void> eksporPdf({
   await Printing.sharePdf(
     bytes: bytes,
     filename:
-    'TANIPINTAR_${periode.labelKomoditas}_${periode.lahanNama}_${periode.namaMusim}'
-        .replaceAll(' ', '_') + '.pdf',
+    '${'TANIPINTAR_${periode.labelKomoditas}_${periode.lahanNama}_${periode.namaMusim}'
+        .replaceAll(' ', '_')}.pdf',
   );
 }

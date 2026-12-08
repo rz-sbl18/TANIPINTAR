@@ -226,7 +226,7 @@ class _LayarKalkulatorState extends State<LayarKalkulator> {
                             margin: EdgeInsets.only(right: c == 'Pindah tanam' ? 8 : 0),
                             padding: const EdgeInsets.symmetric(vertical: 10),
                             decoration: BoxDecoration(
-                              color: terpilih ? Warna.hutan.withOpacity(0.1) : Warna.kertas,
+                              color: terpilih ? Warna.hutan.withValues(alpha: 0.1) : Warna.kertas,
                               border: Border.all(
                                 color: terpilih ? Warna.hutan : Warna.kabupaten,
                               ),
@@ -288,7 +288,7 @@ class _LayarKalkulatorState extends State<LayarKalkulator> {
                     Expanded(
                       flex: 3,
                       child: DropdownButtonFormField<String>(
-                        value: _satuan,
+                        initialValue: _satuan,
                         decoration: InputDecoration(
                           contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
                           border: OutlineInputBorder(
@@ -378,9 +378,9 @@ class _LayarKalkulatorState extends State<LayarKalkulator> {
                   Container(
                     padding: const EdgeInsets.all(14),
                     decoration: BoxDecoration(
-                      color: Warna.daun.withOpacity(0.08),
+                      color: Warna.daun.withValues(alpha: 0.08),
                       borderRadius: BorderRadius.circular(8),
-                      border: Border.all(color: Warna.daun.withOpacity(0.3)),
+                      border: Border.all(color: Warna.daun.withValues(alpha: 0.3)),
                     ),
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -404,7 +404,7 @@ class _LayarKalkulatorState extends State<LayarKalkulator> {
             Container(
               padding: const EdgeInsets.all(12),
               decoration: BoxDecoration(
-                color: Warna.kabupaten.withOpacity(0.3),
+                color: Warna.kabupaten.withValues(alpha: 0.3),
                 borderRadius: BorderRadius.circular(8),
               ),
               child: Row(

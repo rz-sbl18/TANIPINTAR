@@ -92,7 +92,7 @@ ThemeData buatTema() {
       elevation: 0,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(14),
-        side: BorderSide(color: Warna.tinta.withOpacity(0.09)),
+        side: BorderSide(color: Warna.tinta.withValues(alpha: 0.09)),
       ),
       margin: EdgeInsets.zero,
     ),
@@ -158,7 +158,7 @@ ThemeData buatTema() {
     ),
 
     dividerTheme: DividerThemeData(
-      color: Warna.tinta.withOpacity(0.09),
+      color: Warna.tinta.withValues(alpha: 0.09),
       thickness: 1,
       space: 0,
     ),
@@ -212,7 +212,7 @@ ThemeData buatTemaGelap() {
       elevation: 0,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(14),
-        side: BorderSide(color: Warna.gelapTeks.withOpacity(0.08)),
+        side: BorderSide(color: Warna.gelapTeks.withValues(alpha: 0.08)),
       ),
       margin: EdgeInsets.zero,
     ),

@@ -198,10 +198,10 @@ class _LayarMasukState extends State<LayarMasuk> {
                       padding: const EdgeInsets.symmetric(
                           horizontal: 12, vertical: 10),
                       decoration: BoxDecoration(
-                        color: Warna.bahaya.withOpacity(0.08),
+                        color: Warna.bahaya.withValues(alpha: 0.08),
                         borderRadius: BorderRadius.circular(10),
                         border: Border.all(
-                            color: Warna.bahaya.withOpacity(0.3), width: 1),
+                            color: Warna.bahaya.withValues(alpha: 0.3), width: 1),
                       ),
                       child: Row(
                         children: [

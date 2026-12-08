@@ -346,7 +346,7 @@ class _FormPengingatState extends State<_FormPengingat> {
             _Label2('Kegiatan'),
             const SizedBox(height: 6),
             DropdownButtonFormField<String>(
-              value: _kegiatan,
+              initialValue: _kegiatan,
               decoration: _deko('Pilih jenis kegiatan'),
               items: _daftarKegiatanPengingat
                   .map((k) => DropdownMenuItem(value: k, child: Text(k, style: const TextStyle(fontSize: 14))))
@@ -360,7 +360,7 @@ class _FormPengingatState extends State<_FormPengingat> {
               _Label2('Lahan'),
               const SizedBox(height: 6),
               DropdownButtonFormField<Periode>(
-                value: _periodeTerpilih,
+                initialValue: _periodeTerpilih,
                 decoration: _deko('Pilih lahan'),
                 items: widget.periodeList
                     .map((p) => DropdownMenuItem(
@@ -447,9 +447,9 @@ class _KartuPengingat extends StatelessWidget {
     return Container(
       margin: const EdgeInsets.only(bottom: 10),
       decoration: BoxDecoration(
-        color: lewat ? Warna.kabupaten.withOpacity(0.2) : Colors.white,
+        color: lewat ? Warna.kabupaten.withValues(alpha: 0.2) : Colors.white,
         border: Border.all(
-          color: lewat ? Warna.kabupaten : Warna.daun.withOpacity(0.4),
+          color: lewat ? Warna.kabupaten : Warna.daun.withValues(alpha: 0.4),
         ),
         borderRadius: BorderRadius.circular(10),
       ),

@@ -225,7 +225,6 @@ class KartuMusim extends StatelessWidget {
 
   bool get _isPadi => !namaTanaman.toLowerCase().contains('ubi');
   Color get _aksen => _isPadi ? Warna.daun : Warna.ubi;
-  Color get _aksenGelap => _isPadi ? Warna.hutan : Warna.ubiGelap;
 
   String _fmt(int n) => 'Rp${n.toString()
       .replaceAllMapped(RegExp(r'(\d)(?=(\d{3})+$)'), (m) => '${m[1]}.')}';
@@ -244,13 +243,13 @@ class KartuMusim extends StatelessWidget {
 
     final warnaTeksUtama = isDarkCard ? Colors.white : Warna.tinta;
     final warnaTeksSekunder = isDarkCard
-        ? Colors.white.withOpacity(0.65)
+        ? Colors.white.withValues(alpha: 0.65)
         : Warna.kulit2;
     final warnaLabel = isDarkCard
-        ? Colors.white.withOpacity(0.55)
+        ? Colors.white.withValues(alpha: 0.55)
         : Warna.kulit2;
     final warnaProgressBg = isDarkCard
-        ? Colors.white.withOpacity(0.15)
+        ? Colors.white.withValues(alpha: 0.15)
         : Warna.kertas;
 
     return Card(
@@ -392,11 +391,11 @@ class BlokCatat extends StatelessWidget {
 
     final warnaTeksUtama = isDarkCard ? Colors.white : Warna.tinta;
     final warnaTeksSekunder = isDarkCard
-        ? Colors.white.withOpacity(0.60)
+        ? Colors.white.withValues(alpha: 0.60)
         : Warna.kulit2;
     final warnaDivider = isDarkCard
-        ? Colors.white.withOpacity(0.08)
-        : Warna.tinta.withOpacity(0.08);
+        ? Colors.white.withValues(alpha: 0.08)
+        : Warna.tinta.withValues(alpha: 0.08);
 
     return Card(
       clipBehavior: Clip.antiAlias,
@@ -447,7 +446,7 @@ class BlokCatat extends StatelessWidget {
                   label: 'Catat Biaya',
                   warna: warnaTeksSekunder,
                   bg: isDarkCard
-                      ? Colors.white.withOpacity(0.06)
+                      ? Colors.white.withValues(alpha: 0.06)
                       : Warna.kulit,
                   onTap: onBiaya,
                 ),

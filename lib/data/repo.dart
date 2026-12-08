@@ -235,7 +235,7 @@ StreamProvider.family<List<Biaya>, String>((ref, periodeId) {
 });
 
 int totalBiayaDaftar(List<Biaya> daftar) =>
-    daftar.fold<int>(0, (sum, b) => sum + b.jumlah);
+    daftar.fold<int>(0, (total, b) => total + b.jumlah);
 
 final periodeSelesaiProvider = StreamProvider.autoDispose<List<Periode>>((ref) {
   final auth = ref.watch(authProvider);
@@ -310,7 +310,7 @@ StreamProvider.family<List<Panen>, String>((ref, periodeId) {
 });
 
 double totalBeratPanen(List<Panen> daftar) =>
-    daftar.fold<double>(0.0, (sum, p) => sum + p.beratTerjual);
+    daftar.fold<double>(0.0, (total, p) => total + p.beratTerjual);
 
 // ─── Penjualan ───────────────────────────────────────────────────────────────
 
@@ -414,7 +414,7 @@ Future<void> hapusJurnal(String id) async {
 }
 
 int totalPenjualan(List<Penjualan> daftar) =>
-    daftar.fold<int>(0, (sum, p) => sum + p.totalUang);
+    daftar.fold<int>(0, (total, p) => total + p.totalUang);
 
 // ─── Pengingat ────────────────────────────────────────────────────────────────
 
