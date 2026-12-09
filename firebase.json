@@ -1,1 +1,37 @@
-{"flutter":{"platforms":{"android":{"default":{"projectId":"tanipintar-836e7","appId":"1:704070866678:android:27d872ddba5cfcc4e87ed7","fileOutput":"android/app/google-services.json"}},"dart":{"lib/firebase_options.dart":{"projectId":"tanipintar-836e7","configurations":{"android":"1:704070866678:android:27d872ddba5cfcc4e87ed7","web":"1:704070866678:web:15b8e4fae820313ce87ed7"}}}}}}
+{
+  "flutter": {
+    "platforms": {
+      "android": {
+        "default": {
+          "projectId": "tanipintar-836e7",
+          "appId": "1:704070866678:android:27d872ddba5cfcc4e87ed7",
+          "fileOutput": "android/app/google-services.json"
+        }
+      },
+      "dart": {
+        "lib/firebase_options.dart": {
+          "projectId": "tanipintar-836e7",
+          "configurations": {
+            "android": "1:704070866678:android:27d872ddba5cfcc4e87ed7",
+            "web": "1:704070866678:web:15b8e4fae820313ce87ed7"
+          }
+        }
+      }
+    }
+  },
+  "hosting": {
+    "site": "tanipintar-836e7",
+    "public": "build/web",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**"
+    ],
+    "rewrites": [
+      {
+        "source": "**",
+        "destination": "/index.html"
+      }
+    ]
+  }
+}
