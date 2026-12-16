@@ -49,17 +49,7 @@ TANIPINTAR mengintegrasikan tiga konsep:
 - Project Firebase sendiri (Authentication + Cloud Firestore diaktifkan)
 - Android Studio / Xcode (untuk build mobile) atau Chrome (untuk web)
 
-### Konfigurasi Firebase (WAJIB, tidak disertakan di repo)
 
-File konfigurasi Firebase **sengaja tidak disertakan** di repository ini karena berisi kunci rahasia project. Sebelum menjalankan aplikasi:
-
-1. Buat project di [Firebase Console](https://console.firebase.google.com)
-2. Aktifkan **Authentication** (metode Email/Password) dan **Cloud Firestore**
-3. Untuk Android: unduh `google-services.json` dari Firebase Console lalu letakkan di `android/app/google-services.json`
-4. Untuk iOS (jika dikembangkan): unduh `GoogleService-Info.plist` lalu letakkan di `ios/Runner/GoogleService-Info.plist`
-5. Jalankan `flutterfire configure` untuk menghasilkan `lib/firebase_options.dart` sesuai project Firebase Anda sendiri
-
-> ⚠️ File-file di atas **tidak boleh** ikut di-commit ke git. Sudah diatur di `.gitignore`.
 
 ### Instalasi & Menjalankan
 
