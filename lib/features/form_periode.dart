@@ -72,7 +72,7 @@ class _FormPeriodeState extends State<FormPeriode> {
       labelText: label,
       hintText: petunjuk,
       labelStyle: const TextStyle(fontSize: 14, color: Warna.kulit2),
-      hintStyle: const TextStyle(fontSize: 14, color: Warna.kabupaten),
+      hintStyle: const TextStyle(fontSize: 14, color: Warna.kulit2),
       filled: true,
       fillColor: Warna.kertas,
       contentPadding:

@@ -12,7 +12,7 @@ class Warna {
   static const kabut  = Color(0xFFD8F3DC);
 
   // ── Terakota (Ubi Jalar) ──────────────────────
-  static const ubi        = Color(0xFFC95B28);
+  static const ubi        = Color(0xFFA8380B);
   static const ubiGelap   = Color(0xFFB7410E);
 
   // ── Netral ────────────────────────────────────
@@ -20,7 +20,7 @@ class Warna {
   static const kulit      = Color(0xFFF7F3EE);
   static const kertas     = Color(0xFFEDE8E0);
   static const kabupaten  = Color(0xFFC4BDB4);
-  static const kulit2     = Color(0xFF7A6E65);
+  static const kulit2     = Color(0xFF6F645B);
 
   // ── Status ────────────────────────────────────
   static const emas       = Color(0xFFE9A83A);

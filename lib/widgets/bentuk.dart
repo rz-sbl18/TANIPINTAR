@@ -26,7 +26,7 @@ InputDecoration hiasInput(
       fontSize: 14, color: Warna.kulit2,
     ),
     hintStyle: GoogleFonts.plusJakartaSans(
-      fontSize: 14, color: Warna.kabupaten,
+      fontSize: 14, color: Warna.kulit2,
     ),
     filled: true,
     fillColor: Colors.white,
@@ -343,6 +343,7 @@ class KartuMusim extends StatelessWidget {
                     onPressed: onCatat,
                     style: ElevatedButton.styleFrom(
                       backgroundColor: _aksen,
+                      foregroundColor: Colors.white,
                       padding: const EdgeInsets.symmetric(vertical: 10),
                     ),
                     child: const Text('Catat biaya'),

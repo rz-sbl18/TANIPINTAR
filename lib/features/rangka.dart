@@ -263,24 +263,24 @@ class _BerandaState extends ConsumerState<_Beranda> {
           ),
           child: _memuatCuaca
               ? const Row(children: [
-            SizedBox(width: 16, height: 16, child: CircularProgressIndicator(color: Colors.white54, strokeWidth: 2)),
+            SizedBox(width: 16, height: 16, child: CircularProgressIndicator(color: Colors.white, strokeWidth: 2)),
             SizedBox(width: 10),
-            Text('Memuat cuaca...', style: TextStyle(color: Colors.white54, fontSize: 14)),
+            Text('Memuat cuaca...', style: TextStyle(color: Colors.white, fontSize: 14)),
           ])
               : _errorCuaca != null
               ? Row(children: [
-            const Icon(Icons.cloud_off, color: Colors.white54, size: 16),
+            const Icon(Icons.cloud_off, color: Colors.white, size: 16),
             const SizedBox(width: 8),
-            Text(_errorCuaca!, style: const TextStyle(color: Colors.white54, fontSize: 13)),
+            Text(_errorCuaca!, style: const TextStyle(color: Colors.white, fontSize: 13)),
             const Spacer(),
             TextButton(
               onPressed: () { setState(() { _memuatCuaca = true; _errorCuaca = null; }); _muatCuaca(); },
               style: TextButton.styleFrom(padding: const EdgeInsets.symmetric(horizontal: 8), minimumSize: Size.zero),
-              child: const Text('Coba lagi', style: TextStyle(color: Colors.white70, fontSize: 13)),
+              child: const Text('Coba lagi', style: TextStyle(color: Colors.white, fontSize: 13)),
             ),
           ])
               : _cuaca == null
-              ? const Text('Data cuaca tidak tersedia', style: TextStyle(color: Colors.white54))
+              ? const Text('Data cuaca tidak tersedia', style: TextStyle(color: Colors.white))
               : Row(
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
@@ -296,7 +296,7 @@ class _BerandaState extends ConsumerState<_Beranda> {
                   const SizedBox(height: 2),
                   Text(
                     'Kelembapan ${_cuaca!['relative_humidity_2m']}%  ·  Angin ${(_cuaca!['windspeed_10m'] as num).toStringAsFixed(1)} km/jam',
-                    style: const TextStyle(color: Colors.white60, fontSize: 12),
+                    style: const TextStyle(color: Color(0xE6FFFFFF), fontSize: 12),
                   ),
                 ],
               ),

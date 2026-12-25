@@ -32,7 +32,7 @@ class TaniPintarApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       theme: buatTema(),
       darkTheme: buatTemaGelap(),
-      themeMode: ThemeMode.system,
+      themeMode: ThemeMode.light,
 
       // ── Locale Indonesia ──────────────────────────────────────
       locale: const Locale('id', 'ID'),
