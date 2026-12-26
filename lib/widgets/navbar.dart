@@ -168,3 +168,116 @@ class _NavItem extends StatelessWidget {
     );
   }
 }
+
+/// Menu samping untuk layar lebar (laptop/desktop). Isinya sama dengan
+/// [NavbarBawah]; "Catat" tampil sebagai tombol gelap yang menonjol.
+class NavbarSamping extends StatelessWidget {
+  final int terpilih;
+  final ValueChanged<int> saatDipilih;
+
+  const NavbarSamping({
+    super.key,
+    required this.terpilih,
+    required this.saatDipilih,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: 240,
+      decoration: BoxDecoration(
+        color: Colors.white,
+        border: Border(
+          right: BorderSide(color: Warna.tinta.withValues(alpha: 0.09)),
+        ),
+      ),
+      child: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(16, 28, 16, 16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              const Padding(
+                padding: EdgeInsets.fromLTRB(8, 0, 8, 28),
+                child: Text(
+                  'TANIPINTAR',
+                  style: TextStyle(
+                    fontSize: 18,
+                    fontWeight: FontWeight.w800,
+                    letterSpacing: 0.6,
+                    color: Warna.hutan,
+                  ),
+                ),
+              ),
+              for (var i = 0; i < _items.length; i++)
+                _ItemSamping(
+                  item: _items[i],
+                  aktif: i == terpilih,
+                  utama: i == 2,
+                  onTap: () => saatDipilih(i),
+                ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _ItemSamping extends StatelessWidget {
+  final _Item item;
+  final bool aktif;
+  final bool utama;
+  final VoidCallback onTap;
+
+  const _ItemSamping({
+    required this.item,
+    required this.aktif,
+    required this.utama,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final latar = utama
+        ? Warna.tinta
+        : (aktif ? Warna.daun.withValues(alpha: 0.10) : Colors.transparent);
+    final warna =
+        utama ? Colors.white : (aktif ? Warna.daun : Warna.kulit2);
+
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 6),
+      child: Semantics(
+        button: true,
+        selected: aktif,
+        label: item.nama,
+        child: Material(
+          color: latar,
+          borderRadius: BorderRadius.circular(10),
+          child: InkWell(
+            onTap: onTap,
+            borderRadius: BorderRadius.circular(10),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 13),
+              child: Row(
+                children: [
+                  Icon(item.ikon, size: 22, color: warna),
+                  const SizedBox(width: 12),
+                  Text(
+                    item.nama,
+                    style: TextStyle(
+                      fontSize: 14,
+                      fontWeight:
+                          (aktif || utama) ? FontWeight.w700 : FontWeight.w600,
+                      color: warna,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}

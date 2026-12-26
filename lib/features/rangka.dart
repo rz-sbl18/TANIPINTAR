@@ -12,6 +12,7 @@ import '../data/model.dart';
 import '../data/repo.dart';
 import '../widgets/bentuk.dart';
 import '../widgets/navbar.dart';
+import '../widgets/responsif.dart';
 import 'form_biaya.dart';
 import 'form_panen.dart';
 import 'layar_biaya.dart';
@@ -61,14 +62,51 @@ class _RangkaState extends State<Rangka> {
         ? user!.displayName!
         : (user?.email ?? '');
 
-    return Scaffold(
-      backgroundColor: Warna.kulit,
-      body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(20, 14, 20, 0),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
+    return LayoutBuilder(
+      builder: (context, batas) {
+        final desktop = batas.maxWidth >= Layar.desktop;
+        final konten = _konten(context, nama, desktop);
+
+        // Laptop/desktop: menu di samping, isi di tengah.
+        if (desktop) {
+          return Scaffold(
+            backgroundColor: Warna.kulit,
+            body: Row(
+              children: [
+                NavbarSamping(
+                  terpilih: _tab,
+                  saatDipilih: (i) => setState(() => _tab = i),
+                ),
+                Expanded(child: konten),
+              ],
+            ),
+          );
+        }
+
+        // HP dan tablet kecil: menu di bawah seperti semula.
+        return Scaffold(
+          backgroundColor: Warna.kulit,
+          body: SafeArea(child: konten),
+          bottomNavigationBar: NavbarBawah(
+            terpilih: _tab,
+            saatDipilih: (i) => setState(() => _tab = i),
+          ),
+        );
+      },
+    );
+  }
+
+  Widget _konten(BuildContext context, String nama, bool desktop) {
+    final isi = Padding(
+      padding: EdgeInsets.fromLTRB(
+        desktop ? 32 : 20,
+        desktop ? 24 : 14,
+        desktop ? 32 : 20,
+        0,
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
               Row(
                 children: [
                   Expanded(
@@ -127,13 +165,16 @@ class _RangkaState extends State<Rangka> {
               ],
               const SizedBox(height: 16),
               Expanded(child: _isi()),
-            ],
-          ),
-        ),
+        ],
       ),
-      bottomNavigationBar: NavbarBawah(
-        terpilih: _tab,
-        saatDipilih: (i) => setState(() => _tab = i),
+    );
+
+    // Batasi lebar isi agar baris tidak terlalu panjang di layar besar.
+    return Align(
+      alignment: Alignment.topCenter,
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: Layar.isiMaks),
+        child: SizedBox.expand(child: isi),
       ),
     );
   }
@@ -249,9 +290,8 @@ class _BerandaState extends ConsumerState<_Beranda> {
   Widget build(BuildContext context) {
     final periodeAsync = ref.watch(periodeBerjalanProvider);
 
-    return ListView(
-      children: [
-        Container(
+    final cuaca = Container(
+          alignment: Alignment.centerLeft,
           padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
           decoration: BoxDecoration(
             gradient: const LinearGradient(
@@ -302,11 +342,9 @@ class _BerandaState extends ConsumerState<_Beranda> {
               ),
             ],
           ),
-        ),
-        const SizedBox(height: 16),
+        );
 
-        // ── Shortcut fitur cepat (2 × 2) ─────────────────────
-        Column(
+    final pintasan = Column(
           children: [
             Row(
               children: [
@@ -357,10 +395,10 @@ class _BerandaState extends ConsumerState<_Beranda> {
               ],
             ),
           ],
-        ),
+        );
 
-        const SizedBox(height: 24),
-        periodeAsync.when(
+
+    final musim = periodeAsync.when(
           loading: () => const Center(child: Padding(padding: EdgeInsets.only(top: 32), child: CircularProgressIndicator())),
           error: (e, _) => Text('Data musim belum bisa dimuat.\n$e', style: const TextStyle(fontSize: 15, color: Warna.bahaya)),
           data: (daftar) {
@@ -386,15 +424,44 @@ class _BerandaState extends ConsumerState<_Beranda> {
               children: [
                 LabelBagian('Musim Berjalan'),
                 const SizedBox(height: 12),
-                for (final p in daftar) ...[
-                  _KartuPeriode(periode: p, keKegiatan: widget.keKegiatan),
-                  const SizedBox(height: 12),
-                ],
+                GridKartu(
+                  children: [
+                    for (final p in daftar)
+                      _KartuPeriode(periode: p, keKegiatan: widget.keKegiatan),
+                  ],
+                ),
               ],
             );
           },
-        ),
-      ],
+        );
+    return LayoutBuilder(
+      builder: (context, batas) {
+        final lebar = batas.maxWidth >= 760;
+        return ListView(
+          children: [
+            if (lebar)
+              // Susunan bento: cuaca di kiri, 4 pintasan di kanan.
+              IntrinsicHeight(
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Expanded(flex: 3, child: cuaca),
+                    const SizedBox(width: 14),
+                    Expanded(flex: 2, child: pintasan),
+                  ],
+                ),
+              )
+            else ...[
+              cuaca,
+              const SizedBox(height: 16),
+              pintasan,
+            ],
+            const SizedBox(height: 24),
+            musim,
+            const SizedBox(height: 24),
+          ],
+        );
+      },
     );
   }
 }
@@ -456,12 +523,20 @@ class _Kegiatan extends ConsumerWidget {
         }
         return ListView(
           children: [
-            for (final p in daftar) ...[
-              LabelBagian('${p.labelKomoditas}  ${p.lahanNama}'),
-              const SizedBox(height: 10),
-              LayarBiaya(periode: p),
-              const SizedBox(height: 24),
-            ],
+            GridKartu(
+              children: [
+                for (final p in daftar)
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      LabelBagian('${p.labelKomoditas}  ${p.lahanNama}'),
+                      const SizedBox(height: 10),
+                      LayarBiaya(periode: p),
+                    ],
+                  ),
+              ],
+            ),
+            const SizedBox(height: 24),
           ],
         );
       },
@@ -487,10 +562,13 @@ class _PilihCatat extends ConsumerWidget {
         }
         return ListView(
           children: [
-            for (final p in daftar) ...[
-              _BlokCatatPeriode(periode: p),
-              const SizedBox(height: 12),
-            ],
+            GridKartu(
+              lebarMinKartu: 380,
+              children: [
+                for (final p in daftar) _BlokCatatPeriode(periode: p),
+              ],
+            ),
+            const SizedBox(height: 24),
           ],
         );
       },

@@ -8,6 +8,7 @@ import '../core/tema.dart';
 import '../data/model.dart';
 import '../data/repo.dart';
 import '../widgets/bentuk.dart';
+import '../widgets/responsif.dart';
 import 'form_lahan.dart';
 import 'form_periode.dart';
 
@@ -31,15 +32,24 @@ class LayarLahan extends ConsumerWidget {
         padding: const EdgeInsets.only(bottom: 24),
         children: [
           // ── Tombol tambah lahan ──────────────────────────────
-          SizedBox(
-            height: 50,
-            child: FilledButton.icon(
-              onPressed: () => Navigator.of(context).push(
-                MaterialPageRoute(builder: (_) => const FormLahan()),
+          // Di layar lebar tombol tidak dibuat selebar layar.
+          Align(
+            alignment: Alignment.centerLeft,
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 420),
+              child: SizedBox(
+                height: 50,
+                width: double.infinity,
+                child: FilledButton.icon(
+                  onPressed: () => Navigator.of(context).push(
+                    MaterialPageRoute(builder: (_) => const FormLahan()),
+                  ),
+                  icon: const Icon(Icons.add_rounded, size: 20),
+                  label: const Text('Tambah Lahan',
+                      style:
+                          TextStyle(fontSize: 15, fontWeight: FontWeight.w700)),
+                ),
               ),
-              icon: const Icon(Icons.add_rounded, size: 20),
-              label: const Text('Tambah Lahan',
-                  style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700)),
             ),
           ),
           const SizedBox(height: 20),
@@ -59,10 +69,13 @@ class LayarLahan extends ConsumerWidget {
             ),
 
           // ── Kartu lahan ──────────────────────────────────────
-          for (final l in daftar) ...[
-            _KartuLahan(lahan: l),
-            const SizedBox(height: 10),
-          ],
+          GridKartu(
+            lebarMinKartu: 400,
+            jarak: 12,
+            children: [
+              for (final l in daftar) _KartuLahan(lahan: l),
+            ],
+          ),
         ],
       ),
     );

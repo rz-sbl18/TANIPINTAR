@@ -9,6 +9,7 @@ import '../core/hitung.dart';
 import '../core/tema.dart';
 import '../data/model.dart';
 import '../data/repo.dart';
+import '../widgets/responsif.dart';
 import 'form_panen.dart';
 import 'form_penjualan.dart';
 
@@ -95,12 +96,17 @@ class _DaftarPeriode extends ConsumerWidget {
             ),
           );
         }
-        return ListView.separated(
+        return ListView(
           padding: const EdgeInsets.all(16),
-          itemCount: daftarPeriode.length,
-          separatorBuilder: (_, _) => const SizedBox(height: 12),
-          itemBuilder: (context, i) =>
-              _KartuLaporan(periode: daftarPeriode[i]),
+          children: [
+            GridKartu(
+              lebarMinKartu: 460,
+              jarak: 12,
+              children: [
+                for (final p in daftarPeriode) _KartuLaporan(periode: p),
+              ],
+            ),
+          ],
         );
       },
     );
