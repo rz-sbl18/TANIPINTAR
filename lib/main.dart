@@ -47,7 +47,52 @@ class TaniPintarApp extends StatelessWidget {
       ],
       // ──────────────────────────────────────────────────────────
 
+      // Batasi lebar tampilan di layar lebar (browser desktop).
+      builder: (context, child) =>
+          _BatasLebar(child: child ?? const SizedBox.shrink()),
+
       home: _AppRoot(),
+    );
+  }
+}
+
+/// Di layar lebar, tampilan dipusatkan dalam satu kolom selebar [lebarMaks]
+/// agar kartu, tombol, dan navbar tidak melebar tak wajar. Di HP lebar
+/// kolom mengikuti layar, jadi tampilan Android tidak berubah.
+/// Susunan widget dibuat sama di semua lebar supaya posisi halaman
+/// tidak ter-reset saat jendela browser diubah ukurannya.
+class _BatasLebar extends StatelessWidget {
+  static const double lebarMaks = 520;
+  final Widget child;
+  const _BatasLebar({required this.child});
+
+  @override
+  Widget build(BuildContext context) {
+    final mq = MediaQuery.of(context);
+    final lebar = mq.size.width > lebarMaks ? lebarMaks : mq.size.width;
+    final layarLebar = mq.size.width > lebarMaks;
+
+    return ColoredBox(
+      color: Warna.kertas,
+      child: Center(
+        child: SizedBox(
+          width: lebar,
+          height: double.infinity,
+          child: DecoratedBox(
+            decoration: BoxDecoration(
+              border: layarLebar
+                  ? const Border.symmetric(
+                      vertical: BorderSide(color: Warna.kabupaten),
+                    )
+                  : null,
+            ),
+            child: MediaQuery(
+              data: mq.copyWith(size: Size(lebar, mq.size.height)),
+              child: child,
+            ),
+          ),
+        ),
+      ),
     );
   }
 }
