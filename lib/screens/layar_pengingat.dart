@@ -447,7 +447,7 @@ class _KartuPengingat extends StatelessWidget {
     return Container(
       margin: const EdgeInsets.only(bottom: 10),
       decoration: BoxDecoration(
-        color: lewat ? Warna.kabupaten.withValues(alpha: 0.2) : Colors.white,
+        color: lewat ? Warna.kabupaten.withValues(alpha: 0.1) : Colors.white,
         border: Border.all(
           color: lewat ? Warna.kabupaten : Warna.daun.withValues(alpha: 0.4),
         ),
